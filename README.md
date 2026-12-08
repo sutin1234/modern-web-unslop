@@ -7,11 +7,73 @@ TypeScript, Bun, modern CSS และ browser platform APIs
 แนวคิดหลัก: จำนวนโค้ดที่มากขึ้น, abstraction ที่มากขึ้น, dependency ที่มากขึ้น
 หรือ decoration ที่มากขึ้น **ไม่เท่ากับงานที่ดีขึ้น**
 
+- **ไม่ใช่ framework** — เป็นชุดคำสั่งและเอกสารให้ agent ใช้ตัดสินใจ
+- **ไม่ต้องติดตั้ง dependency** — เป็น Markdown ล้วน
+- **โหลดแบบ progressive** — `SKILL.md` เป็นแกน แล้วเปิด reference เฉพาะที่เกี่ยวข้อง
+- **ยึดความจริง** — ห้ามอ้างว่า test/build/lint ผ่านถ้าไม่ได้รัน
+
 ---
 
-## Skill นี้มีอะไรบ้าง
+## สารบัญ
 
+1. [สิ่งที่ต้องมีก่อนติดตั้ง](#1-สิ่งที่ต้องมีก่อนติดตั้ง)
+2. [Quick start](#2-quick-start)
+3. [Skill นี้มีอะไรบ้าง](#3-skill-นี้มีอะไรบ้าง)
+4. [Workflow](#4-workflow)
+5. [วิธีติดตั้ง](#5-วิธีติดตั้ง)
+6. [ตรวจสอบว่าติดตั้งสำเร็จ](#6-ตรวจสอบว่าติดตั้งสำเร็จ)
+7. [การเรียกใช้](#7-การเรียกใช้)
+8. [ตัวอย่างการใช้งานแต่ละ use case](#8-ตัวอย่างการใช้งานแต่ละ-use-case)
+9. [การใช้ templates](#9-การใช้-templates)
+10. [Prompt ที่ควรหลีกเลี่ยง](#10-prompt-ที่ควรหลีกเลี่ยง)
+11. [หลักการสำคัญ](#11-หลักการสำคัญ)
+12. [ความเข้ากันได้](#12-ความเข้ากันได้)
+13. [อัปเดตและถอนการติดตั้ง](#13-อัปเดตและถอนการติดตั้ง)
+14. [แก้ปัญหาเบื้องต้น](#14-แก้ปัญหาเบื้องต้น)
+15. [โครงสร้าง repository](#15-โครงสร้าง-repository)
+16. [Links](#16-links)
+
+---
+
+## 1. สิ่งที่ต้องมีก่อนติดตั้ง
+
+| สิ่งที่ต้องมี | รายละเอียด |
+|---|---|
+| Git | ใช้ clone หรือ pull เวอร์ชันล่าสุด |
+| Agent ที่รองรับ skills | เช่น OpenCode, Claude Code หรือ harness ที่อ่าน `SKILL.md` |
+| สิทธิ์เขียนโฟลเดอร์ | เขียนใน skills directory ของ user หรือโปรเจกต์ |
+| ไม่ต้องมี runtime | ไม่มี `package.json`, build step, หรือ dependency |
+
+ถ้า agent ไม่รองรับ skills โดยตรง ยังใช้ได้โดยอ้าง `SKILL.md` เป็น instructions
+ของโปรเจกต์ (ดู [ข้อ 5.5](#55-ใช้กับ-agent-ที่ไม่รองรับ-skills))
+
+---
+
+## 2. Quick start
+
+```bash
+# OpenCode (ติดตั้งระดับ user)
+mkdir -p ~/.config/opencode/skills
+git clone https://github.com/sutin1234/modern-web-unslop.git \
+  ~/.config/opencode/skills/modern-web-unslop
 ```
+
+จากนั้นเปิด session ใหม่ แล้วสั่งงาน เช่น:
+
+```text
+ใช้ skill modern-web-unslop review โค้ดที่เปลี่ยนใน branch นี้
+โฟกัส abstraction เกินจำเป็น, type ที่อ่อน, และ accessibility
+ยังไม่ต้องแก้ไฟล์
+```
+
+ถ้าใช้ Claude Code ให้เปลี่ยนพาธเป็น `~/.claude/skills/modern-web-unslop`
+รายละเอียดทุกแพลตฟอร์มอยู่ใน [ข้อ 5](#5-วิธีติดตั้ง)
+
+---
+
+## 3. Skill นี้มีอะไรบ้าง
+
+```text
 modern-web-unslop/
 ├── SKILL.md                    # แกนหลัก: หลักการ, workflow 5 ขั้น, กฎคุณภาพ
 ├── references/                 # เอกสารเชิงลึก 19 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
@@ -22,8 +84,6 @@ modern-web-unslop/
 ```
 
 ### SKILL.md
-
-ประกอบด้วย:
 
 - **Operating principles 8 ข้อ** — เข้าใจก่อนแก้, แก้ปัญหาจริง, เลือกวิธีเล็กที่สุด,
   เคารพ convention, ใช้ platform ให้คุ้ม, รักษา behavior, ห้ามกุผลการทดสอบ, อธิบาย trade-off
@@ -57,7 +117,7 @@ modern-web-unslop/
 | Testing | [testing.md](references/testing.md) | เลือก test level, test behavior ไม่ใช่ implementation |
 | Verification | [verify.md](references/verify.md) | รัน Playwright, assert UI, screenshot ชั่วคราวแล้วลบ |
 
-### Templates
+### Templates (2 ไฟล์)
 
 | ไฟล์ | ใช้เมื่อไหร่ |
 |---|---|
@@ -66,9 +126,9 @@ modern-web-unslop/
 
 ---
 
-## Workflow
+## 4. Workflow
 
-```
+```text
 Discover → Plan → Implement → Review → Verify → Completion report
 ```
 
@@ -85,32 +145,133 @@ Discover → Plan → Implement → Review → Verify → Completion report
 
 ---
 
-## การติดตั้ง
+## 5. วิธีติดตั้ง
 
-### ใช้กับ OpenCode
+เลือกวิธีใดวิธีหนึ่งต่อไปนี้
+
+### 5.1 OpenCode — ระดับ user (แนะนำ)
+
+ติดตั้งครั้งเดียว ใช้ได้ทุกโปรเจกต์:
 
 ```bash
+mkdir -p ~/.config/opencode/skills
 git clone https://github.com/sutin1234/modern-web-unslop.git \
   ~/.config/opencode/skills/modern-web-unslop
 ```
 
-### ใช้กับ Claude Code
+ผลลัพธ์ที่ต้องได้:
+
+```text
+~/.config/opencode/skills/modern-web-unslop/SKILL.md
+~/.config/opencode/skills/modern-web-unslop/references/...
+~/.config/opencode/skills/modern-web-unslop/templates/...
+```
+
+> ถ้าเคยติดตั้งแล้วและต้องการอัปเดต ให้ใช้ `git pull --ff-only`
+> (ดู [ข้อ 13](#13-อัปเดตและถอนการติดตั้ง))
+
+### 5.2 Claude Code — ระดับ user
 
 ```bash
+mkdir -p ~/.claude/skills
 git clone https://github.com/sutin1234/modern-web-unslop.git \
   ~/.claude/skills/modern-web-unslop
 ```
 
-### ใช้กับโปรเจกต์เฉพาะ
+### 5.3 ระดับโปรเจกต์ (Claude Code)
 
-วางโฟลเดอร์นี้ใน skills directory ของ agent ที่โปรเจกต์นั้นใช้งาน
-หรืออ้างอิง `SKILL.md` เป็นส่วนหนึ่งของ instructions ของโปรเจกต์
+ใช้เมื่ออยากให้ทีมเดียวกันได้ skill นี้ไปด้วย:
 
-> ตรวจพาธ skills ของ harness ที่คุณใช้ก่อนติดตั้ง
+```bash
+mkdir -p .claude/skills
+cp -R /path/to/modern-web-unslop .claude/skills/modern-web-unslop
+rm -rf .claude/skills/modern-web-unslop/.git
+```
+
+หมายเหตุ:
+
+- การ `git clone` ซ้อนเข้าไปในโปรเจกต์จะสร้าง nested repository ซึ่งมักไม่พึงประสงค์
+  ให้คัดลอกไฟล์ หรือใช้ git submodule ตามนโยบายของทีม
+- ตรวจ paths ของ harness ที่ใช้ก่อนติดตั้ง เพราะแต่ละเครื่องมือวาง skills ต่างกัน
+
+### 5.4 ติดตั้งแบบไม่ใช้ Git
+
+```bash
+# ดาวน์โหลด source archive จาก GitHub แล้วแตกไฟล์
+curl -L https://github.com/sutin1234/modern-web-unslop/archive/refs/heads/main.tar.gz \
+  -o /tmp/modern-web-unslop.tar.gz
+tar -xzf /tmp/modern-web-unslop.tar.gz -C /tmp
+mv /tmp/modern-web-unslop-main ~/.config/opencode/skills/modern-web-unslop
+rm /tmp/modern-web-unslop.tar.gz
+```
+
+หรือคัดลอกโฟลเดอร์จากเครื่องอื่น:
+
+```bash
+scp -r user@host:/path/modern-web-unslop \
+  ~/.config/opencode/skills/modern-web-unslop
+```
+
+### 5.5 ใช้กับ agent ที่ไม่รองรับ skills
+
+ถ้า agent อ่านแค่ instructions ของโปรเจกต์:
+
+1. คัดลอกโฟลเดอร์ไว้ในโปรเจกต์ เช่น `docs/skills/modern-web-unslop/`
+2. เพิ่มบรรทัดใน `AGENTS.md`, `CLAUDE.md`, หรือไฟล์ instructions ที่ agent อ่าน:
+
+```text
+สำหรับงานเว็บ ให้ทำตาม docs/skills/modern-web-unslop/SKILL.md
+และเปิด reference ที่เกี่ยวข้องใน docs/skills/modern-web-unslop/references/
+```
+
+3. ระบุให้ชัดว่าให้ยึด workflow 5 ขั้นและกฎ "ห้ามอ้างผลการทดสอบที่ไม่ได้รัน"
+
+### 5.6 ใช้เป็น project instruction ชั่วคราว
+
+ถ้าไม่อยากติดตั้งถาวร ให้วางเนื้อหา `SKILL.md` ไว้บนสุดของ prompt
+หรือแนบไฟล์ให้ agent ในเซสชันนั้น แล้วระบุให้อ่าน reference ตามงาน
+วิธีนี้ไม่คงอยู่ข้าม session
 
 ---
 
-## การเรียกใช้
+## 6. ตรวจสอบว่าติดตั้งสำเร็จ
+
+### 6.1 ตรวจไฟล์
+
+```bash
+ls -la ~/.config/opencode/skills/modern-web-unslop/SKILL.md
+find ~/.config/opencode/skills/modern-web-unslop/references -name '*.md' | wc -l
+# ต้องได้ 19
+find ~/.config/opencode/skills/modern-web-unslop/templates -name '*.md' | wc -l
+# ต้องได้ 2
+```
+
+### 6.2 ตรวจว่า agent โหลด skill
+
+1. เปิด session ใหม่ (skill มักถูกค้นหาตอนเริ่ม session)
+2. สั่งงานที่เข้าเงื่อนไข หรือเรียกชื่อ skill ตรง ๆ:
+
+```text
+ใช้ skill modern-web-unslop
+ช่วยบอกว่าคุณมี reference อะไรบ้าง และจะใช้ตัวไหนกับงาน SvelteKit
+```
+
+ผลที่ควรได้: agent อ้าง `SKILL.md`, ระบุ references ที่เกี่ยวข้อง
+และไม่พยายามสร้างขั้นตอนนอกเหนือจาก workflow
+
+### 6.3 ทดสอบด้วยงานเล็ก
+
+```text
+ใช้ modern-web-unslop ตรวจไฟล์ nàyแบบสั้น ๆ
+ชี้เฉพาะปัญหาที่มีหลักฐานในโค้ด พร้อม file:line
+ยังไม่ต้องแก้
+```
+
+ถ้า agent ตอบแบบมีโครง finding/evidence แสดงว่าโหลด skill ได้ถูกต้อง
+
+---
+
+## 7. การเรียกใช้
 
 Skill จะถูกโหลดอัตโนมัติเมื่อ prompt เข้าเงื่อนไขใน `description`
 หรือบังคับด้วยประโยค เช่น:
@@ -121,17 +282,43 @@ Skill จะถูกโหลดอัตโนมัติเมื่อ prom
 
 ### สูตร prompt ที่ได้ผลดี
 
-```
+```text
 บริบท + เป้าหมาย + ขอบเขต + ข้อจำกัด + acceptance criteria + วิธีตรวจสอบ
 ```
 
+ตัวอย่าง:
+
+```text
+ใช้ modern-web-unslop แก้หน้า checkout
+
+บริบท: SvelteKit + TypeScript, ปุ่มชำระเงินกดแล้วไม่มี feedback
+เป้าหมาย: ผู้ใช้เห็นสถานะ pending/success/error ชัดเจน
+ขอบเขต: src/routes/checkout/*
+ข้อจำกัด: ไม่เพิ่ม dependency, ใช้ form actions เดิม
+Acceptance criteria:
+- [ ] กดชำระเงินแล้วปุ่ม disabled ระหว่างรอ
+- [ ] สำเร็จ → ไปหน้าสำเร็จและมีข้อความยืนยัน
+- [ ] ผิดพลาด → แสดง error ที่ผู้ใช้อ่านเข้าใจ
+ตรวจสอบ: lint, typecheck, test ของ action, Playwright flow
+```
+
+### เลือกโหมดให้ตรงงาน
+
+| ต้องการ | ระบุใน prompt |
+|---|---|
+| ลงมือแก้ | "แก้ / เพิ่ม / refactor" + acceptance criteria |
+| ตรวจก่อนแก้ | "review / ยังไม่ต้องแก้" |
+| รายงานทั้งระบบ | "audit" + ขอบเขต + template |
+| ตรวจ security | "security audit" + `references/security-audit.md` |
+| พิสูจน์ UI | "verify ด้วย Playwright" + `templates/verify-report.md` |
+
 ---
 
-## ตัวอย่างการใช้งานแต่ละ use case
+## 8. ตัวอย่างการใช้งานแต่ละ use case
 
-### 1. เขียนฟีเจอร์ใหม่
+### 8.1 เขียนฟีเจอร์ใหม่
 
-```
+```text
 ใช้ modern-web-unslop เพิ่มหน้า dashboard แสดงรายการคำสั่งซื้อล่าสุด 10 รายการ
 
 เป้าหมาย: ผู้ใช้เห็นรายการและจัดการ state ได้ครบ
@@ -145,9 +332,9 @@ Non-goals: ไม่ต้องทำ filter ขั้นสูง
 ตรวจสอบ: lint, typecheck, test ของ loader, Playwright flow เปิดหน้า
 ```
 
-### 2. แก้บั๊กที่มีอยู่
+### 8.2 แก้บั๊กที่มีอยู่
 
-```
+```text
 ใช้ modern-web-unslop แก้ฟอร์มสมัครสมาชิกที่กด submit แล้วเงียบ
 
 เป้าหมาย: มี feedback ชัดเจนทั้งสำเร็จและผิดพลาด
@@ -160,18 +347,18 @@ Acceptance criteria:
 ตรวจสอบ: lint, typecheck, unit test validation, Playwright flow กรอกฟอร์ม
 ```
 
-### 3. Review code / PR
+### 8.3 Review code / PR
 
-```
+```text
 review การเปลี่ยนแปลงใน branch นี้แบบ modern-web-unslop
 โฟกัส: unnecessary abstraction, weak types, a11y, loading/error states
 รายงานเป็น finding ที่มี file:line + impact + fix ที่เล็กที่สุด
 ยังไม่ต้องแก้ไฟล์ และแยก "ต้องแก้" กับ "ข้อเสนอแนะ"
 ```
 
-### 4. Audit ทั้งโปรเจกต์หรือหน้าเดียว
+### 8.4 Audit ทั้งโปรเจกต์หรือหน้าเดียว
 
-```
+```text
 audit โปรเจกต์นี้ตาม modern-web-unslop
 ขอบเขต: app routes ทั้งหมด ไม่รวม generated code
 ใช้ templates/audit-report.md
@@ -179,50 +366,50 @@ audit โปรเจกต์นี้ตาม modern-web-unslop
 ตรวจ lint, typecheck, test, build จริง และระบุ checks ที่รันไม่ได้
 ```
 
-```
+```text
 audit หน้า checkout เท่านั้น
 เน้น accessibility, error handling, และ performance ของ images/JS
 ยังไม่ต้องแก้โค้ด
 ```
 
-### 5. Refactor / ลด overengineering
+### 8.5 Refactor / ลด overengineering
 
-```
+```text
 refactor โมดูลนี้ให้เรียบง่ายขึ้นโดยไม่เปลี่ยน behavior
 เป้าหมาย: ลบ wrapper ที่ไม่มีประโยชน์, รวม logic ซ้ำ, ทำให้ data flow อ่านง่าย
 ข้อจำกัด: ห้ามเปลี่ยน public API และห้ามเพิ่ม dependency
 ต้องมี test ยืนยัน behavior เดิมก่อนและหลัง
 ```
 
-### 6. Performance
+### 8.6 Performance
 
-```
+```text
 ปรับ performance หน้า product listing
 เริ่มจากวัดก่อน: build size, Lighthouse, network waterfall
 เสนอเฉพาะสิ่งที่วัดแล้วเห็นผล และบอก trade-off
 อย่า optimize แบบเดา
 ```
 
-### 7. Accessibility
+### 8.7 Accessibility
 
-```
+```text
 ตรวจ accessibility ของฟอร์มนี้ตาม WCAG 2.2
 โฟกัส keyboard flow, focus management, labels, error association
 แก้เฉพาะ defect ที่ยืนยันได้ และบอกสิ่งที่ทดสอบด้วย screen reader ไม่ได้
 ```
 
-### 8. Testing
+### 8.8 Testing
 
-```
+```text
 เพิ่ม test สำหรับ flow ชำระเงิน
 เลือก test level ที่ให้ความมั่นใจมากที่สุดโดยไม่ brittleness
 ครอบ success, validation error, และ network failure
 รัน test จริงแล้วรายงานผล
 ```
 
-### 9. UI Verification ด้วย Playwright
+### 8.9 UI Verification ด้วย Playwright
 
-```
+```text
 verify หน้า login ด้วย Playwright ตาม modern-web-unslop
 - รัน flow จริงใน browser
 - assert ผู้ใช้เห็นข้อความ/ปลายทางที่ถูกต้อง
@@ -232,53 +419,53 @@ verify หน้า login ด้วย Playwright ตาม modern-web-unslop
 รายงานตาม templates/verify-report.md
 ```
 
-### 10. Framework-specific
+### 8.10 Framework-specific
 
-```
+```text
 [SvelteKit] ทำฟอร์มนี้ให้ใช้ progressive enhancement และทำงานได้แม้ JS ปิด
 ตรวจ version ของ SvelteKit ก่อนเลือก API
 ```
 
-```
+```text
 [React] ลด useEffect ที่ใช้ derive state
 เปลี่ยนเป็นคำนวณระหว่าง render หรือ useMemo เฉพาะที่วัดแล้วว่าคุ้ม
 อธิบายว่าทำไมแต่ละ effect จึงไม่จำเป็น
 ```
 
-```
+```text
 [Next.js] ตรวจ caching ของหน้า catalog
 บอกว่า route ไหน static/dynamic, ข้อมูล per-user ถูก cache ผิดหรือไม่
 และต้อง revalidate อะไรหลัง mutation
 ```
 
-```
+```text
 [Angular] ย้าย state ของหน้านี้ไปใช้ signals
 ใช้ computed สำหรับ derived state, effect เฉพาะ sync ภายนอก
 รักษา behavior เดิมและรัน test
 ```
 
-```
+```text
 [Vue] ตรวจว่ามี state ซ้ำที่ควรใช้ computed แทน watcher หรือไม่
 และตรวจ cleanup ของ listeners/timers
 ```
 
-```
+```text
 [AnalogJS] ตรวจว่า page loader อยู่ฝั่ง server ถูกต้อง
 และไม่มีการรั่ว secret ไป client bundle
 ```
 
-### 11. UI / Design
+### 8.11 UI / Design
 
-```
+```text
 ปรับหน้า landing นี้ให้มี hierarchy และไม่เป็น template สำเร็จรูป
 ใช้ typography/spacing/contrast แทน decoration
 ห้ามเพิ่ม gradient/glass effect ถ้าไม่มีหน้าที่
 คง content และ accessibility เดิม
 ```
 
-### 12. Security audit
+### 8.12 Security audit
 
-```
+```text
 audit security ของโปรเจกต์นี้ตาม references/security-audit.md
 โฟกัส authentication, authorization, input sinks, secrets, dependencies
 และ framework boundaries
@@ -289,9 +476,9 @@ audit security ของโปรเจกต์นี้ตาม references/se
 - ยังไม่ต้องแก้โค้ด เว้นแต่เป็นช่องโหว่ที่ active
 ```
 
-### 13. Tooling (ESLint / Prettier)
+### 8.13 Tooling (ESLint / Prettier)
 
-```
+```text
 ตั้ง ESLint flat config สำหรับ SvelteKit + TypeScript
 ใช้ recommended + typed linting เท่าที่คุ้ม
 ให้ Prettier จัดการ formatting และปิด rule ที่ชนกัน
@@ -300,7 +487,32 @@ audit security ของโปรเจกต์นี้ตาม references/se
 
 ---
 
-## Prompt ที่ควรหลีกเลี่ยง
+## 9. การใช้ templates
+
+### Audit
+
+```text
+ใช้ templates/audit-report.md
+กรอก scorecard ตามหลักฐาน และให้ finding เรียงตาม severity
+```
+
+Template มี scorecard 100 คะแนน:
+Code 25 / Architecture 20 / UI-UX 20 / Performance 15 / Accessibility 10 / Testing 10
+พร้อมช่อง Checks performed ที่ต้องแยก Passed / Failed / Not run
+
+### Verification
+
+```text
+ใช้ templates/verify-report.md
+รายงาน flows, assertions, visual observations, console/network, cleanup
+```
+
+Template บังคับให้ยืนยันว่า screenshots/traces ถูกลบ และ `git status` สะอาด
+เพื่อให้สอดคล้องกับนโยบาย "ใช้ภาพเป็นหลักฐานชั่วคราว"
+
+---
+
+## 10. Prompt ที่ควรหลีกเลี่ยง
 
 | Weak prompt | ปัญหา | ปรับเป็น |
 |---|---|---|
@@ -312,7 +524,7 @@ audit security ของโปรเจกต์นี้ตาม references/se
 
 ---
 
-## หลักการที่สำคัญที่สุด
+## 11. หลักการสำคัญ
 
 1. **เข้าใจก่อนเปลี่ยน** — อ่าน repo และ version จริงก่อนเลือก API
 2. **แก้ปัญหาให้เล็กที่สุด** — ไม่ under-engineer และไม่ over-engineer
@@ -322,9 +534,120 @@ audit security ของโปรเจกต์นี้ตาม references/se
 
 ---
 
-## Links
+## 12. ความเข้ากันได้
+
+| Stack | Reference |
+|---|---|
+| Svelte 5 / SvelteKit | `svelte5.md`, `sveltekit.md` |
+| React | `react.md` |
+| Next.js | `nextjs.md` |
+| Vue | `vue.md` |
+| Angular | `angular.md` |
+| AnalogJS | `analogjs.md` |
+| TypeScript | `typescript.md` |
+| Modern CSS / A11y | `modern-css.md`, `accessibility.md` |
+| Performance | `web-performance.md` |
+| Testing / Verification | `testing.md`, `verify.md` |
+| ESLint / Prettier | `eslint.md`, `prettier.md` |
+| Security | `security-audit.md` |
+
+Skill นี้ไม่ผูกกับเวอร์ชันใดเวอร์ชันหนึ่ง — ทุก reference สั่งให้ตรวจ version
+และ convention ของโปรเจกต์ก่อนเลือก API
+
+---
+
+## 13. อัปเดตและถอนการติดตั้ง
+
+### อัปเดต (ติดตั้งด้วย Git)
+
+```bash
+cd ~/.config/opencode/skills/modern-web-unslop
+git pull --ff-only
+```
+
+หรือติดตั้งใหม่ทับ:
+
+```bash
+rm -rf ~/.config/opencode/skills/modern-web-unslop
+git clone https://github.com/sutin1234/modern-web-unslop.git \
+  ~/.config/opencode/skills/modern-web-unslop
+```
+
+### อัปเดต (ติดตั้งแบบคัดลอก)
+
+ดาวน์โหลดหรือคัดลอกเวอร์ชันใหม่มาทับทั้งโฟลเดอร์
+อย่าลบเฉพาะ `SKILL.md` เพราะ references และ templates อาจเปลี่ยนด้วย
+
+### ถอนการติดตั้ง
+
+```bash
+rm -rf ~/.config/opencode/skills/modern-web-unslop
+```
+
+สำหรับ Claude Code:
+
+```bash
+rm -rf ~/.claude/skills/modern-web-unslop
+```
+
+สำหรับระดับโปรเจกต์ ให้ลบโฟลเดอร์ที่คัดลอกไว้และบรรทัดที่อ้างถึงใน
+`AGENTS.md` / `CLAUDE.md` (ถ้ามี)
+
+---
+
+## 14. แก้ปัญหาเบื้องต้น
+
+| อาการ | สาเหตุที่เป็นไปได้ | วิธีแก้ |
+|---|---|---|
+| Agent ไม่โหลด skill | session เก่า หรือ description ไม่ตรงงาน | เปิด session ใหม่ และเรียกชื่อ skill ตรง ๆ |
+| หา SKILL.md ไม่เจอ | วางซ้อนผิดชั้น เช่น `skills/modern-web-unslop/modern-web-unslop/SKILL.md` | ให้ `SKILL.md` อยู่ที่รากของโฟลเดอร์ skill |
+| อ่าน reference ไม่ได้ | คัดลอกแค่ `SKILL.md` | คัดลอกทั้ง `references/` และ `templates/` |
+| Permission denied | โฟลเดอร์เป็นของ user อื่น | ตรวจสิทธิ์และเจ้าของไฟล์ |
+| `git pull` ขึ้น divergent | มีการแก้ไฟล์ในเครื่อง | commit/stash หรือติดตั้งใหม่ทับ |
+| Git เตือน dubious ownership | โฟลเดอร์เป็นของ user อื่น | ตั้ง `safe.directory` เฉพาะพาธนั้น หรือแก้เจ้าของไฟล์ |
+| Agent ตอบไม่ตรง workflow | ไม่ได้ระบุขอบเขต/acceptance | ใช้สูตร prompt ใน [ข้อ 7](#7-การเรียกใช้) |
+| ใช้กับ agent ที่ไม่รองรับ skills | ไม่มีกลไกโหลด `SKILL.md` | ทำตาม [ข้อ 5.5](#55-ใช้กับ-agent-ที่ไม่รองรับ-skills) |
+
+---
+
+## 15. โครงสร้าง repository
+
+```text
+.
+├── SKILL.md
+├── README.md
+├── .gitignore
+├── references/
+│   ├── accessibility.md
+│   ├── analogjs.md
+│   ├── angular.md
+│   ├── anti-patterns.md
+│   ├── architecture.md
+│   ├── code-quality.md
+│   ├── eslint.md
+│   ├── modern-css.md
+│   ├── nextjs.md
+│   ├── prettier.md
+│   ├── react.md
+│   ├── security-audit.md
+│   ├── svelte5.md
+│   ├── sveltekit.md
+│   ├── testing.md
+│   ├── typescript.md
+│   ├── verify.md
+│   ├── vue.md
+│   └── web-performance.md
+└── templates/
+    ├── audit-report.md
+    └── verify-report.md
+```
+
+---
+
+## 16. Links
 
 - Repository: https://github.com/sutin1234/modern-web-unslop
 - Skill entry point: [SKILL.md](SKILL.md)
 - Audit template: [templates/audit-report.md](templates/audit-report.md)
 - Verification template: [templates/verify-report.md](templates/verify-report.md)
+- Security audit reference: [references/security-audit.md](references/security-audit.md)
