@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-09
+
+### Added
+
+- `references/seo-metadata.md` covering titles and descriptions, canonical URLs,
+  indexing control, social preview, structured data, sitemaps and robots, and
+  server rendering across frameworks.
+- `SKILL.md`: an SEO and metadata quality section.
+- `README.md`: SEO and metadata reference, compatibility row, and a use case for
+  auditing metadata.
+
+### Changed
+
+- `SKILL.md`: the description now triggers on search metadata work.
+- `README.md`: reference count and pinning example updated to `v1.0.3`.
+
 ## [1.0.2] - 2026-12-09
 
 ### Added
@@ -61,7 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README with installation paths for OpenCode, Claude Code, project scope,
   `npx skills add`, manual copy, and agents without skill support.
 
-[Unreleased]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/sutin1234/modern-web-unslop/releases/tag/v1.0.0

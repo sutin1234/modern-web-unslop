@@ -102,7 +102,7 @@ git clone https://github.com/sutin1234/modern-web-unslop.git \
 ```text
 modern-web-unslop/
 ├── SKILL.md                    # แกนหลัก: หลักการ, workflow 5 ขั้น, กฎคุณภาพ
-├── references/                 # เอกสารเชิงลึก 23 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
+├── references/                 # เอกสารเชิงลึก 24 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
 ├── templates/
 │   ├── audit-report.md         # รูปแบบรายงาน audit + scorecard
 │   ├── completion-report.md    # รูปแบบสรุปงานเมื่อเสร็จ
@@ -130,7 +130,7 @@ modern-web-unslop/
 - **Audit mode** — ตรวจและรายงานก่อนแก้
 - **Completion report** — สรุปสิ่งที่เปลี่ยน, check ที่รันจริง, ข้อจำกัด
 
-### References (23 ไฟล์)
+### References (24 ไฟล์)
 
 | หมวด | ไฟล์ | ใช้เมื่อไหร่ |
 |---|---|---|
@@ -154,6 +154,7 @@ modern-web-unslop/
 | UI | [forms.md](references/forms.md) | label, error association, validation, pending state, progressive enhancement |
 | UI | [ux-writing.md](references/ux-writing.md) | label/button, error copy, empty state, success message, tone, i18n |
 | UI | [ui-states.md](references/ui-states.md) | loading, empty, error, offline, stale, pending states |
+| SEO | [seo-metadata.md](references/seo-metadata.md) | title/description, canonical, indexing, Open Graph, structured data, sitemap |
 | Performance | [web-performance.md](references/web-performance.md) | JS/dependency cost, network, images, rendering |
 | Testing | [testing.md](references/testing.md) | เลือก test level, test behavior ไม่ใช่ implementation |
 | Verification | [verify.md](references/verify.md) | รัน Playwright, assert UI, screenshot ชั่วคราวแล้วลบ |
@@ -382,7 +383,7 @@ scp -r user@host:/path/modern-web-unslop \
 ```bash
 ls -la ~/.config/opencode/skills/modern-web-unslop/SKILL.md
 find ~/.config/opencode/skills/modern-web-unslop/references -name '*.md' | wc -l
-# ต้องได้ 23
+# ต้องได้ 24
 find ~/.config/opencode/skills/modern-web-unslop/templates -type f | wc -l
 # ต้องได้ 5 (4 Markdown + 1 Playwright scaffold)
 
@@ -654,6 +655,20 @@ audit security ของโปรเจกต์นี้ตาม references/se
 รายงานสิ่งที่ยืนยันได้และสิ่งที่ยังไม่ได้ทดสอบ
 ```
 
+### 8.16 SEO และ metadata
+
+```text
+ตรวจ SEO ของหน้า product ตาม references/seo-metadata.md
+
+- title/description เฉพาะหน้าและตรงกับเนื้อหาจริง
+- canonical เป็น absolute และ self-referencing
+- หน้า private/preview ใช้ noindex ไม่ใช่ robots.txt disallow
+- Open Graph ใช้ absolute image และอ่านได้ใน card
+- JSON-LD ตรงกับเนื้อหาที่มองเห็นและ validate ผ่าน
+- sitemap มีเฉพาะ canonical URL และอ้างใน robots.txt
+รายงานสิ่งที่ยืนยันจาก HTML ที่ render จริง และสิ่งที่ยังไม่ได้ทดสอบ
+```
+
 ---
 
 ## 9. การใช้ templates
@@ -748,6 +763,7 @@ assert user-visible outcome, ดัก `console.error` และ `requestfailed`
 | Forms | `forms.md` |
 | UX writing | `ux-writing.md` |
 | UI states | `ui-states.md` |
+| SEO / Metadata | `seo-metadata.md` |
 | Performance | `web-performance.md` |
 | Testing / Verification | `testing.md`, `verify.md` |
 | ESLint / Prettier | `eslint.md`, `prettier.md` |
@@ -775,17 +791,17 @@ npx skills install --frozen-lockfile
 
 ### ปักหมุดเวอร์ชัน
 
-repo มี tag `v1.0.2` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
+repo มี tag `v1.0.3` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
 ดูประวัติการเปลี่ยนแปลงได้ใน [CHANGELOG.md](CHANGELOG.md)
 
 ```bash
 # ติดตั้งด้วย npx
-npx skills add sutin1234/modern-web-unslop@v1.0.2 \
+npx skills add sutin1234/modern-web-unslop@v1.0.3 \
   --skill modern-web-unslop -a opencode -g -y
 
 # ติดตั้งด้วย Git
 git fetch --tags
-git checkout v1.0.2
+git checkout v1.0.3
 ```
 
 การ checkout tag จะทำให้อยู่สถานะ detached HEAD — กลับไปรับ update ด้วย
@@ -919,6 +935,7 @@ CI จะรันให้อัตโนมัติทุก push และ p
 - Forms reference: [references/forms.md](references/forms.md)
 - UX writing reference: [references/ux-writing.md](references/ux-writing.md)
 - UI states reference: [references/ui-states.md](references/ui-states.md)
+- SEO and metadata reference: [references/seo-metadata.md](references/seo-metadata.md)
 - Security audit reference: [references/security-audit.md](references/security-audit.md)
 - Audit template: [templates/audit-report.md](templates/audit-report.md)
 - Completion template: [templates/completion-report.md](templates/completion-report.md)

@@ -5,9 +5,9 @@ description: >
   complexity, generic AI-generated UI, weak typing, inaccessible interactions,
   avoidable performance costs, and low-value tests. Use when planning,
   implementing, reviewing, refactoring, auditing, verifying, or optimizing web
-  projects, especially forms, accessibility, and UI verification in projects
-  using Svelte 5, SvelteKit, React, Next.js, Vue, Angular, AnalogJS,
-  TypeScript, Bun, modern CSS, and browser platform APIs.
+  projects, especially forms, accessibility, UI verification, and search
+  metadata in projects using Svelte 5, SvelteKit, React, Next.js, Vue, Angular,
+  AnalogJS, TypeScript, Bun, modern CSS, and browser platform APIs.
 ---
 
 # Modern Web Unslop
@@ -289,6 +289,21 @@ See [references/ux-writing.md](references/ux-writing.md).
 - Announce state changes accessibly and without relying on color alone.
 
 See [references/ui-states.md](references/ui-states.md).
+
+### SEO and metadata
+- Give every indexable page a unique, accurate title and description.
+- Emit one absolute, self-referencing canonical per page; normalize duplicate
+  URLs with redirects.
+- Use `noindex` to keep pages out of the index; `robots.txt` only controls
+  crawling.
+- Provide Open Graph data with absolute, readable images for shared pages.
+- Keep JSON-LD structured data consistent with visible content and validate it.
+- Generate the sitemap from the same source as the routes, with canonical URLs
+  only.
+- Ensure metadata is in server-rendered HTML, because social crawlers do not run
+  client-side JavaScript.
+
+See [references/seo-metadata.md](references/seo-metadata.md).
 
 ### Performance
 - Measure before optimizing when practical.
