@@ -7,6 +7,12 @@
 
 <h1 align="center">Modern Web Unslop</h1>
 
+<p align="center">
+  <a href="https://github.com/sutin1234/modern-web-unslop/actions/workflows/validate-skill.yml">
+    <img src="https://github.com/sutin1234/modern-web-unslop/actions/workflows/validate-skill.yml/badge.svg" alt="Validate skill">
+  </a>
+</p>
+
 <p align="center">Skill สำหรับ agent ที่ช่วยให้งานเว็บสมัยใหม่ <strong>ถูกต้อง เข้าใจง่าย เข้าถึงได้ และไม่ over-engineer</strong><br>
 โดยเฉพาะโปรเจกต์ที่ใช้ Svelte 5, SvelteKit, React, Next.js, Vue, Angular, AnalogJS,<br>
 TypeScript, Bun, modern CSS และ browser platform APIs</p>
@@ -39,6 +45,7 @@ TypeScript, Bun, modern CSS และ browser platform APIs</p>
 14. [แก้ปัญหาเบื้องต้น](#14-แก้ปัญหาเบื้องต้น)
 15. [โครงสร้าง repository](#15-โครงสร้าง-repository)
 16. [Links](#16-links)
+17. [License](#17-license)
 
 ---
 
@@ -102,6 +109,8 @@ modern-web-unslop/
 │   ├── review-report.md        # รูปแบบรายงาน code review
 │   ├── verify-report.md        # รูปแบบรายงานผล verify UI ด้วย Playwright
 │   └── verify.spec.ts          # scaffold ชั่วคราวสำหรับรัน Playwright
+├── scripts/
+│   └── check-skill.mjs         # ตรวจ frontmatter, links, counts (ใช้ใน CI)
 ├── assets/                     # logo และ banner
 │   ├── logo.svg
 │   ├── logo-banner.svg
@@ -730,6 +739,23 @@ npx skills update modern-web-unslop
 npx skills install --frozen-lockfile
 ```
 
+### ปักหมุดเวอร์ชัน
+
+repo มี tag `v1.0.0` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
+
+```bash
+# ติดตั้งด้วย npx
+npx skills add sutin1234/modern-web-unslop@v1.0.0 \
+  --skill modern-web-unslop -a opencode -g -y
+
+# ติดตั้งด้วย Git
+git fetch --tags
+git checkout v1.0.0
+```
+
+การ checkout tag จะทำให้อยู่สถานะ detached HEAD — กลับไปรับ update ด้วย
+`git checkout main` ก่อน `git pull --ff-only`
+
 ### อัปเดต (ติดตั้งด้วย Git)
 
 ```bash
@@ -788,6 +814,7 @@ rm -rf ~/.claude/skills/modern-web-unslop
 | `npx skills add` ใช้ไม่ได้ | Node.js เก่ากว่า 22.20 | อัปเกรด Node.js แล้วลองใหม่ |
 | npx ติดตั้งแล้ว agent ไม่เห็น | ไม่ได้ระบุ agent หรือ symlink ผิด | ใช้ `npx skills list` และระบุ `-a <agent>` |
 | npx ค้างที่ prompt | รันใน CI หรือ terminal ที่ไม่ interactive | ใส่ `--skill`, `-a`, `-y` |
+| CI `Validate skill` ไม่ผ่าน | frontmatter, link, หรือจำนวนไฟล์ไม่ตรงกับ README | รัน `node scripts/check-skill.mjs` แล้วแก้ตาม error |
 | Agent ตอบไม่ตรง workflow | ไม่ได้ระบุขอบเขต/acceptance | ใช้สูตร prompt ใน [ข้อ 7](#7-การเรียกใช้) |
 | ใช้กับ agent ที่ไม่รองรับ skills | ไม่มีกลไกโหลด `SKILL.md` | ทำตาม [ข้อ 5.6](#56-ใช้กับ-agent-ที่ไมรองรับ-skills) |
 
@@ -799,7 +826,11 @@ rm -rf ~/.claude/skills/modern-web-unslop
 .
 ├── SKILL.md
 ├── README.md
+├── LICENSE
 ├── .gitignore
+├── .github/
+│   └── workflows/
+│       └── validate-skill.yml
 ├── assets/
 │   ├── logo.svg
 │   ├── logo-banner.svg
@@ -826,6 +857,8 @@ rm -rf ~/.claude/skills/modern-web-unslop
 │   ├── verify.md
 │   ├── vue.md
 │   └── web-performance.md
+├── scripts/
+│   └── check-skill.mjs
 └── templates/
     ├── audit-report.md
     ├── completion-report.md
@@ -833,6 +866,9 @@ rm -rf ~/.claude/skills/modern-web-unslop
     ├── verify-report.md
     └── verify.spec.ts
 ```
+
+ตรวจความสอดคล้องก่อน commit ด้วย `node scripts/check-skill.mjs`
+CI จะรันให้อัตโนมัติทุก push และ pull request
 
 ---
 
@@ -848,3 +884,12 @@ rm -rf ~/.claude/skills/modern-web-unslop
 - Review template: [templates/review-report.md](templates/review-report.md)
 - Verification template: [templates/verify-report.md](templates/verify-report.md)
 - Verification scaffold: [templates/verify.spec.ts](templates/verify.spec.ts)
+- CI workflow: [.github/workflows/validate-skill.yml](.github/workflows/validate-skill.yml)
+- License: [LICENSE](LICENSE)
+
+---
+
+## 17. License
+
+MIT — ใช้ แก้ไข และต่อยอดได้ โดยเก็บ copyright notice และเงื่อนไขใน
+[LICENSE](LICENSE) ไว้
