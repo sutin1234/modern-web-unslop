@@ -43,6 +43,9 @@ dependencies, or more visual decoration with better work.
 - Locate existing design tokens, component patterns, data boundaries, and tests.
 - Do not assume a project uses the latest API; verify against its installed version.
 
+Use [references/project-discovery.md](references/project-discovery.md) for the
+stack detection matrix, red flags, and the discovery checklist.
+
 ### 2. Plan
 
 - Restate the requested outcome internally in concrete acceptance criteria.
@@ -69,6 +72,9 @@ Review the diff for:
 - Generic or inaccessible UI patterns.
 - Unnecessary client JavaScript, network requests, and expensive work.
 - Tests that assert implementation details rather than user-visible behavior.
+
+Report findings with [templates/review-report.md](templates/review-report.md),
+separating required fixes from recommendations and nits.
 
 ### 5. Verify
 
@@ -282,4 +288,6 @@ At the end of implementation, summarize:
 - Checks actually run and their results.
 - Known limitations or checks not run.
 
-A concise, honest report is better than claiming a perfect result.
+Use [templates/completion-report.md](templates/completion-report.md) so the
+summary always includes changes, decisions, checks actually run, and known
+limitations. A concise, honest report is better than claiming a perfect result.

@@ -95,9 +95,11 @@ git clone https://github.com/sutin1234/modern-web-unslop.git \
 ```text
 modern-web-unslop/
 ├── SKILL.md                    # แกนหลัก: หลักการ, workflow 5 ขั้น, กฎคุณภาพ
-├── references/                 # เอกสารเชิงลึก 19 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
+├── references/                 # เอกสารเชิงลึก 20 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
 ├── templates/
 │   ├── audit-report.md         # รูปแบบรายงาน audit + scorecard
+│   ├── completion-report.md    # รูปแบบสรุปงานเมื่อเสร็จ
+│   ├── review-report.md        # รูปแบบรายงาน code review
 │   └── verify-report.md        # รูปแบบรายงานผล verify UI ด้วย Playwright
 ├── assets/                     # logo และ banner
 │   ├── logo.svg
@@ -116,13 +118,14 @@ modern-web-unslop/
 - **Audit mode** — ตรวจและรายงานก่อนแก้
 - **Completion report** — สรุปสิ่งที่เปลี่ยน, check ที่รันจริง, ข้อจำกัด
 
-### References (19 ไฟล์)
+### References (20 ไฟล์)
 
 | หมวด | ไฟล์ | ใช้เมื่อไหร่ |
 |---|---|---|
 | แกนคุณภาพ | [code-quality.md](references/code-quality.md) | ตรวจความอ่านง่าย, type, error handling, boundary |
 | แกนคุณภาพ | [architecture.md](references/architecture.md) | ตัดสินใจเรื่อง abstraction, module boundary, state ownership |
 | แกนคุณภาพ | [anti-patterns.md](references/anti-patterns.md) | หา AI slop และ overengineering |
+| Discovery | [project-discovery.md](references/project-discovery.md) | ตรวจ stack/version/scripts/trust boundaries และ red flags ก่อนลงมือ |
 | Security | [security-audit.md](references/security-audit.md) | สแกนช่องโหว่, threat model, จัดระดับ risk และรายงานหลักฐาน |
 | Tooling | [eslint.md](references/eslint.md) | ตั้ง/รีวิว ESLint, flat config, typed linting |
 | Tooling | [prettier.md](references/prettier.md) | ตั้ง/รีวิว Prettier และแยกหน้าที่กับ ESLint |
@@ -140,11 +143,13 @@ modern-web-unslop/
 | Testing | [testing.md](references/testing.md) | เลือก test level, test behavior ไม่ใช่ implementation |
 | Verification | [verify.md](references/verify.md) | รัน Playwright, assert UI, screenshot ชั่วคราวแล้วลบ |
 
-### Templates (2 ไฟล์)
+### Templates (4 ไฟล์)
 
 | ไฟล์ | ใช้เมื่อไหร่ |
 |---|---|
 | [audit-report.md](templates/audit-report.md) | รายงาน audit พร้อม scorecard 100 คะแนน และ finding แยก severity |
+| [completion-report.md](templates/completion-report.md) | สรุปงาน: changes, decisions, checks, limitations |
+| [review-report.md](templates/review-report.md) | รายงาน code review: findings, required/recommended/nits |
 | [verify-report.md](templates/verify-report.md) | รายงานผล UI verification: flows, assertions, console/network, cleanup |
 
 ---
@@ -346,9 +351,9 @@ scp -r user@host:/path/modern-web-unslop \
 ```bash
 ls -la ~/.config/opencode/skills/modern-web-unslop/SKILL.md
 find ~/.config/opencode/skills/modern-web-unslop/references -name '*.md' | wc -l
-# ต้องได้ 19
+# ต้องได้ 20
 find ~/.config/opencode/skills/modern-web-unslop/templates -name '*.md' | wc -l
-# ต้องได้ 2
+# ต้องได้ 4
 
 # ถ้าติดตั้งด้วย npx skills
 npx skills list
@@ -618,6 +623,24 @@ Code 25 / Architecture 20 / UI-UX 20 / Performance 15 / Accessibility 10 / Testi
 Template บังคับให้ยืนยันว่า screenshots/traces ถูกลบ และ `git status` สะอาด
 เพื่อให้สอดคล้องกับนโยบาย "ใช้ภาพเป็นหลักฐานชั่วคราว"
 
+### Completion
+
+```text
+ใช้ templates/completion-report.md
+สรุปสิ่งที่เปลี่ยน, decisions, checks ที่รันจริง, limitations และ follow-ups
+```
+
+ใช้ทุกครั้งที่ลงมือแก้โค้ด เพื่อให้ปิดงานด้วยรายงานที่ตรวจสอบย้อนหลังได้
+
+### Review
+
+```text
+ใช้ templates/review-report.md
+รายงาน findings แยก Required / Recommended / Nits พร้อม file:line และ evidence
+```
+
+เหมาะกับ PR review ที่ไม่ต้องการ scorecard แบบ audit เต็มรูปแบบ
+
 ---
 
 ## 10. Prompt ที่ควรหลีกเลี่ยง
@@ -764,6 +787,7 @@ rm -rf ~/.claude/skills/modern-web-unslop
 │   ├── modern-css.md
 │   ├── nextjs.md
 │   ├── prettier.md
+│   ├── project-discovery.md
 │   ├── react.md
 │   ├── security-audit.md
 │   ├── svelte5.md
@@ -775,6 +799,8 @@ rm -rf ~/.claude/skills/modern-web-unslop
 │   └── web-performance.md
 └── templates/
     ├── audit-report.md
+    ├── completion-report.md
+    ├── review-report.md
     └── verify-report.md
 ```
 
@@ -784,6 +810,9 @@ rm -rf ~/.claude/skills/modern-web-unslop
 
 - Repository: https://github.com/sutin1234/modern-web-unslop
 - Skill entry point: [SKILL.md](SKILL.md)
-- Audit template: [templates/audit-report.md](templates/audit-report.md)
-- Verification template: [templates/verify-report.md](templates/verify-report.md)
+- Project discovery: [references/project-discovery.md](references/project-discovery.md)
 - Security audit reference: [references/security-audit.md](references/security-audit.md)
+- Audit template: [templates/audit-report.md](templates/audit-report.md)
+- Completion template: [templates/completion-report.md](templates/completion-report.md)
+- Review template: [templates/review-report.md](templates/review-report.md)
+- Verification template: [templates/verify-report.md](templates/verify-report.md)
