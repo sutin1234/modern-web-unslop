@@ -118,6 +118,16 @@ See [references/code-quality.md](references/code-quality.md),
 
 See [references/architecture.md](references/architecture.md).
 
+### Security
+- Treat authentication, authorization, input validation, and secret handling as
+  server-side boundaries; UI checks are not security controls.
+- Validate untrusted input before it reaches SQL, shell, filesystem, HTML,
+  redirect, or outbound request sinks.
+- Keep secrets out of source, client bundles, logs, and reports; redact evidence
+  in findings.
+- For security-focused audits, follow [references/security-audit.md](references/security-audit.md)
+  and separate verified issues from suspected risks.
+
 ### Svelte 5 and SvelteKit
 - Confirm the installed Svelte and SvelteKit versions before choosing APIs.
 - Use Svelte 5 runes intentionally; do not mechanically convert every component.
@@ -251,7 +261,9 @@ See [references/anti-patterns.md](references/anti-patterns.md).
 
 When asked to audit, inspect first and report before modifying files unless the
 user explicitly requests an immediate fix. Use
-[templates/audit-report.md](templates/audit-report.md).
+[templates/audit-report.md](templates/audit-report.md). For security-focused
+audits, also apply [references/security-audit.md](references/security-audit.md)
+and rate each finding by severity, confidence, and evidence.
 
 For every finding include:
 - Severity: Critical, High, Medium, or Low.

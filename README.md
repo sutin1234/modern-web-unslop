@@ -14,7 +14,7 @@ TypeScript, Bun, modern CSS และ browser platform APIs
 ```
 modern-web-unslop/
 ├── SKILL.md                    # แกนหลัก: หลักการ, workflow 5 ขั้น, กฎคุณภาพ
-├── references/                 # เอกสารเชิงลึก 18 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
+├── references/                 # เอกสารเชิงลึก 19 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
 ├── templates/
 │   ├── audit-report.md         # รูปแบบรายงาน audit + scorecard
 │   └── verify-report.md        # รูปแบบรายงานผล verify UI ด้วย Playwright
@@ -33,13 +33,14 @@ modern-web-unslop/
 - **Audit mode** — ตรวจและรายงานก่อนแก้
 - **Completion report** — สรุปสิ่งที่เปลี่ยน, check ที่รันจริง, ข้อจำกัด
 
-### References (18 ไฟล์)
+### References (19 ไฟล์)
 
 | หมวด | ไฟล์ | ใช้เมื่อไหร่ |
 |---|---|---|
 | แกนคุณภาพ | [code-quality.md](references/code-quality.md) | ตรวจความอ่านง่าย, type, error handling, boundary |
 | แกนคุณภาพ | [architecture.md](references/architecture.md) | ตัดสินใจเรื่อง abstraction, module boundary, state ownership |
 | แกนคุณภาพ | [anti-patterns.md](references/anti-patterns.md) | หา AI slop และ overengineering |
+| Security | [security-audit.md](references/security-audit.md) | สแกนช่องโหว่, threat model, จัดระดับ risk และรายงานหลักฐาน |
 | Tooling | [eslint.md](references/eslint.md) | ตั้ง/รีวิว ESLint, flat config, typed linting |
 | Tooling | [prettier.md](references/prettier.md) | ตั้ง/รีวิว Prettier และแยกหน้าที่กับ ESLint |
 | ภาษา | [typescript.md](references/typescript.md) | type ที่สื่อ contract จริง, runtime validation |
@@ -275,7 +276,20 @@ verify หน้า login ด้วย Playwright ตาม modern-web-unslop
 คง content และ accessibility เดิม
 ```
 
-### 12. Tooling (ESLint / Prettier)
+### 12. Security audit
+
+```
+audit security ของโปรเจกต์นี้ตาม references/security-audit.md
+โฟกัส authentication, authorization, input sinks, secrets, dependencies
+และ framework boundaries
+
+- ระบุ threat model และ scope
+- ให้ severity + confidence (Verified/Suspected) + evidence ที่ redact แล้ว
+- แยก checks ที่รันจริงกับที่ยังไม่ได้ตรวจ
+- ยังไม่ต้องแก้โค้ด เว้นแต่เป็นช่องโหว่ที่ active
+```
+
+### 13. Tooling (ESLint / Prettier)
 
 ```
 ตั้ง ESLint flat config สำหรับ SvelteKit + TypeScript
