@@ -42,17 +42,25 @@ TypeScript, Bun, modern CSS และ browser platform APIs
 | Git | ใช้ clone หรือ pull เวอร์ชันล่าสุด |
 | Agent ที่รองรับ skills | เช่น OpenCode, Claude Code หรือ harness ที่อ่าน `SKILL.md` |
 | สิทธิ์เขียนโฟลเดอร์ | เขียนใน skills directory ของ user หรือโปรเจกต์ |
-| ไม่ต้องมี runtime | ไม่มี `package.json`, build step, หรือ dependency |
+| Node.js 22.20+ | เฉพาะเมื่อติดตั้งด้วย `npx skills add` |
+| Runtime ของ skill | ไม่มี `package.json`, build step, หรือ dependency |
 
 ถ้า agent ไม่รองรับ skills โดยตรง ยังใช้ได้โดยอ้าง `SKILL.md` เป็น instructions
-ของโปรเจกต์ (ดู [ข้อ 5.5](#55-ใช้กับ-agent-ที่ไม่รองรับ-skills))
+ของโปรเจกต์ (ดู [ข้อ 5.6](#56-ใช้กับ-agent-ที่ไมรองรับ-skills))
 
 ---
 
 ## 2. Quick start
 
 ```bash
-# OpenCode (ติดตั้งระดับ user)
+# วิธีที่แนะนำ: ต้องมี Node.js 22.20+
+npx skills add sutin1234/modern-web-unslop \
+  --skill modern-web-unslop -a opencode -g -y
+```
+
+หรือติดตั้งเองด้วย Git:
+
+```bash
 mkdir -p ~/.config/opencode/skills
 git clone https://github.com/sutin1234/modern-web-unslop.git \
   ~/.config/opencode/skills/modern-web-unslop
@@ -66,7 +74,11 @@ git clone https://github.com/sutin1234/modern-web-unslop.git \
 ยังไม่ต้องแก้ไฟล์
 ```
 
-ถ้าใช้ Claude Code ให้เปลี่ยนพาธเป็น `~/.claude/skills/modern-web-unslop`
+ถ้าใช้ Claude Code:
+
+- ติดตั้งด้วย npx → เปลี่ยน `-a opencode` เป็น `-a claude-code`
+- ติดตั้งด้วย Git → เปลี่ยนพาธเป็น `~/.claude/skills/modern-web-unslop`
+
 รายละเอียดทุกแพลตฟอร์มอยู่ใน [ข้อ 5](#5-วิธีติดตั้ง)
 
 ---
@@ -149,7 +161,89 @@ Discover → Plan → Implement → Review → Verify → Completion report
 
 เลือกวิธีใดวิธีหนึ่งต่อไปนี้
 
-### 5.1 OpenCode — ระดับ user (แนะนำ)
+### 5.1 ติดตั้งด้วย `npx skills add` (แนะนำ)
+
+CLI ของ ecosystem Agent Skills (แพ็กเกจ `skills` บน npm) จะ clone repo,
+ค้นหา skill, วางไฟล์ที่ canonical location, สร้าง symlink เข้า agent directory
+และบันทึก lock file ให้
+
+**ต้องมี:** Node.js 22.20 ขึ้นไป และรันจากโฟลเดอร์โปรเจกต์ (ถ้าไม่ใส่ `-g`)
+
+```bash
+npx skills add sutin1234/modern-web-unslop
+```
+
+ขั้นตอนแบบ interactive:
+
+1. ตรวจจับ agent ที่ติดตั้งในเครื่อง เช่น OpenCode หรือ Claude Code
+2. clone repo และค้นหา skill (repo นี้มี 1 skill: `modern-web-unslop`)
+3. เลือก skill, agent, scope (project/global), และวิธีติดตั้ง (symlink/copy)
+4. ติดตั้งและสร้าง `skills-lock.json` สำหรับ project scope
+
+ตัวอย่างคำสั่งที่ไม่ต้องตอบ prompt:
+
+```bash
+# ติดตั้งลง OpenCode ระดับโปรเจกต์
+npx skills add sutin1234/modern-web-unslop \
+  --skill modern-web-unslop -a opencode -y
+
+# ติดตั้งระดับ global ใช้ได้ทุกโปรเจกต์
+npx skills add sutin1234/modern-web-unslop \
+  --skill modern-web-unslop -a opencode -g -y
+
+# ติดตั้งให้ทุก agent ที่ตรวจพบ
+npx skills add sutin1234/modern-web-unslop \
+  --skill modern-web-unslop --agent '*' -y
+
+# ใช้ copy แทน symlink
+npx skills add sutin1234/modern-web-unslop \
+  --skill modern-web-unslop -a opencode --copy -y
+
+# ดูรายการ skill ใน repo โดยไม่ติดตั้ง
+npx skills add sutin1234/modern-web-unslop --list
+
+# ปักหมุด tag หรือ commit
+npx skills add sutin1234/modern-web-unslop@<tag-or-commit> \
+  --skill modern-web-unslop -a opencode -y
+```
+
+| Option | ความหมาย |
+|---|---|
+| `-g, --global` | ติดตั้งระดับ user แทนโปรเจกต์ |
+| `-a, --agent <agents...>` | ระบุ agent เช่น `opencode`, `claude-code` |
+| `-s, --skill <skills...>` | ระบุ skill หรือ glob (`'*'` = ทั้งหมด) |
+| `-l, --list` | แสดงรายการ skill โดยไม่ติดตั้ง |
+| `--copy` | คัดลอกไฟล์แทนการสร้าง symlink |
+| `-y, --yes` | ข้าม confirmation ทั้งหมด |
+| `--all` | ติดตั้งทุก skill ให้ทุก agent |
+| `--gitignore` | เพิ่ม path ที่ติดตั้งลง `.gitignore` |
+| `--bypass-audit` | ข้าม security audit ของ skills.sh (ใช้ด้วยความระมัดระวัง) |
+
+ผลลัพธ์:
+
+- **Project scope** — canonical copy ที่ `.agents/skills/modern-web-unslop`
+  แล้ว symlink เข้า skills directory ของ agent พร้อม `skills-lock.json`
+- **Global scope** — ติดตั้งใน user skills directory ของ agent ที่เลือก
+
+จัดการหลังติดตั้ง:
+
+```bash
+npx skills list                    # ดูที่ติดตั้ง
+npx skills check                   # เช็ค update / local changes
+npx skills update modern-web-unslop
+npx skills install --frozen-lockfile   # restore สำหรับ CI
+npx skills remove modern-web-unslop
+```
+
+ข้อควรระวัง:
+
+- skill คือคำสั่งที่ agent ทำตาม — ควรอ่าน source ก่อนติดตั้ง
+- `npx skills` ดึง CLI เวอร์ชันล่าสุดทุกครั้ง ถ้าต้องการ reproducible
+  ให้ปัก version เช่น `npx skills@1.10.1 add ...`
+- ปิด telemetry ได้ด้วย `DISABLE_TELEMETRY=1` หรือ `DO_NOT_TRACK=1`
+- ถ้า symlink ไม่ทำงานบนระบบของคุณ ให้ใช้ `--copy`
+
+### 5.2 OpenCode — ระดับ user
 
 ติดตั้งครั้งเดียว ใช้ได้ทุกโปรเจกต์:
 
@@ -170,7 +264,7 @@ git clone https://github.com/sutin1234/modern-web-unslop.git \
 > ถ้าเคยติดตั้งแล้วและต้องการอัปเดต ให้ใช้ `git pull --ff-only`
 > (ดู [ข้อ 13](#13-อัปเดตและถอนการติดตั้ง))
 
-### 5.2 Claude Code — ระดับ user
+### 5.3 Claude Code — ระดับ user
 
 ```bash
 mkdir -p ~/.claude/skills
@@ -178,7 +272,7 @@ git clone https://github.com/sutin1234/modern-web-unslop.git \
   ~/.claude/skills/modern-web-unslop
 ```
 
-### 5.3 ระดับโปรเจกต์ (Claude Code)
+### 5.4 ระดับโปรเจกต์ (Claude Code)
 
 ใช้เมื่ออยากให้ทีมเดียวกันได้ skill นี้ไปด้วย:
 
@@ -194,7 +288,7 @@ rm -rf .claude/skills/modern-web-unslop/.git
   ให้คัดลอกไฟล์ หรือใช้ git submodule ตามนโยบายของทีม
 - ตรวจ paths ของ harness ที่ใช้ก่อนติดตั้ง เพราะแต่ละเครื่องมือวาง skills ต่างกัน
 
-### 5.4 ติดตั้งแบบไม่ใช้ Git
+### 5.5 ติดตั้งแบบไม่ใช้ Git
 
 ```bash
 # ดาวน์โหลด source archive จาก GitHub แล้วแตกไฟล์
@@ -212,7 +306,7 @@ scp -r user@host:/path/modern-web-unslop \
   ~/.config/opencode/skills/modern-web-unslop
 ```
 
-### 5.5 ใช้กับ agent ที่ไม่รองรับ skills
+### 5.6 ใช้กับ agent ที่ไม่รองรับ skills
 
 ถ้า agent อ่านแค่ instructions ของโปรเจกต์:
 
@@ -226,7 +320,7 @@ scp -r user@host:/path/modern-web-unslop \
 
 3. ระบุให้ชัดว่าให้ยึด workflow 5 ขั้นและกฎ "ห้ามอ้างผลการทดสอบที่ไม่ได้รัน"
 
-### 5.6 ใช้เป็น project instruction ชั่วคราว
+### 5.7 ใช้เป็น project instruction ชั่วคราว
 
 ถ้าไม่อยากติดตั้งถาวร ให้วางเนื้อหา `SKILL.md` ไว้บนสุดของ prompt
 หรือแนบไฟล์ให้ agent ในเซสชันนั้น แล้วระบุให้อ่าน reference ตามงาน
@@ -244,6 +338,9 @@ find ~/.config/opencode/skills/modern-web-unslop/references -name '*.md' | wc -l
 # ต้องได้ 19
 find ~/.config/opencode/skills/modern-web-unslop/templates -name '*.md' | wc -l
 # ต้องได้ 2
+
+# ถ้าติดตั้งด้วย npx skills
+npx skills list
 ```
 
 ### 6.2 ตรวจว่า agent โหลด skill
@@ -558,6 +655,19 @@ Skill นี้ไม่ผูกกับเวอร์ชันใดเว�
 
 ## 13. อัปเดตและถอนการติดตั้ง
 
+### อัปเดต (ติดตั้งด้วย npx skills)
+
+```bash
+npx skills check                    # เช็ค update และ local changes
+npx skills update modern-web-unslop
+```
+
+ถ้าต้องการ restore จาก lock ใน CI:
+
+```bash
+npx skills install --frozen-lockfile
+```
+
 ### อัปเดต (ติดตั้งด้วย Git)
 
 ```bash
@@ -579,6 +689,14 @@ git clone https://github.com/sutin1234/modern-web-unslop.git \
 อย่าลบเฉพาะ `SKILL.md` เพราะ references และ templates อาจเปลี่ยนด้วย
 
 ### ถอนการติดตั้ง
+
+ถ้าติดตั้งด้วย `npx skills`:
+
+```bash
+npx skills remove modern-web-unslop
+```
+
+ถ้าติดตั้งเองด้วย Git:
 
 ```bash
 rm -rf ~/.config/opencode/skills/modern-web-unslop
@@ -605,8 +723,11 @@ rm -rf ~/.claude/skills/modern-web-unslop
 | Permission denied | โฟลเดอร์เป็นของ user อื่น | ตรวจสิทธิ์และเจ้าของไฟล์ |
 | `git pull` ขึ้น divergent | มีการแก้ไฟล์ในเครื่อง | commit/stash หรือติดตั้งใหม่ทับ |
 | Git เตือน dubious ownership | โฟลเดอร์เป็นของ user อื่น | ตั้ง `safe.directory` เฉพาะพาธนั้น หรือแก้เจ้าของไฟล์ |
+| `npx skills add` ใช้ไม่ได้ | Node.js เก่ากว่า 22.20 | อัปเกรด Node.js แล้วลองใหม่ |
+| npx ติดตั้งแล้ว agent ไม่เห็น | ไม่ได้ระบุ agent หรือ symlink ผิด | ใช้ `npx skills list` และระบุ `-a <agent>` |
+| npx ค้างที่ prompt | รันใน CI หรือ terminal ที่ไม่ interactive | ใส่ `--skill`, `-a`, `-y` |
 | Agent ตอบไม่ตรง workflow | ไม่ได้ระบุขอบเขต/acceptance | ใช้สูตร prompt ใน [ข้อ 7](#7-การเรียกใช้) |
-| ใช้กับ agent ที่ไม่รองรับ skills | ไม่มีกลไกโหลด `SKILL.md` | ทำตาม [ข้อ 5.5](#55-ใช้กับ-agent-ที่ไม่รองรับ-skills) |
+| ใช้กับ agent ที่ไม่รองรับ skills | ไม่มีกลไกโหลด `SKILL.md` | ทำตาม [ข้อ 5.6](#56-ใช้กับ-agent-ที่ไมรองรับ-skills) |
 
 ---
 
