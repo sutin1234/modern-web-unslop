@@ -11,6 +11,9 @@
   <a href="https://github.com/sutin1234/modern-web-unslop/actions/workflows/validate-skill.yml">
     <img src="https://github.com/sutin1234/modern-web-unslop/actions/workflows/validate-skill.yml/badge.svg" alt="Validate skill">
   </a>
+  <a href="https://github.com/sutin1234/modern-web-unslop/actions/workflows/security-scan.yml">
+    <img src="https://github.com/sutin1234/modern-web-unslop/actions/workflows/security-scan.yml/badge.svg" alt="Security scan">
+  </a>
 </p>
 
 <p align="center">Skill สำหรับ agent ที่ช่วยให้งานเว็บสมัยใหม่ <strong>ถูกต้อง เข้าใจง่าย เข้าถึงได้ และไม่ over-engineer</strong><br>
@@ -110,7 +113,8 @@ modern-web-unslop/
 │   ├── verify-report.md        # รูปแบบรายงานผล verify UI ด้วย Playwright
 │   └── verify.spec.ts          # scaffold ชั่วคราวสำหรับรัน Playwright
 ├── scripts/
-│   └── check-skill.mjs         # ตรวจ frontmatter, links, counts (ใช้ใน CI)
+│   ├── check-skill.mjs         # ตรวจ frontmatter, links, counts (ใช้ใน CI)
+│   └── scan-danger.mjs         # สแกน secrets, command อันตราย, workflow
 ├── assets/                     # logo และ banner
 │   ├── logo.svg
 │   ├── logo-banner.svg
@@ -808,17 +812,17 @@ npx skills install --frozen-lockfile
 
 ### ปักหมุดเวอร์ชัน
 
-repo มี tag `v1.0.4` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
+repo มี tag `v1.0.5` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
 ดูประวัติการเปลี่ยนแปลงได้ใน [CHANGELOG.md](CHANGELOG.md)
 
 ```bash
 # ติดตั้งด้วย npx
-npx skills add sutin1234/modern-web-unslop@v1.0.4 \
+npx skills add sutin1234/modern-web-unslop@v1.0.5 \
   --skill modern-web-unslop -a opencode -g -y
 
 # ติดตั้งด้วย Git
 git fetch --tags
-git checkout v1.0.4
+git checkout v1.0.5
 ```
 
 การ checkout tag จะทำให้อยู่สถานะ detached HEAD — กลับไปรับ update ด้วย
@@ -899,6 +903,7 @@ rm -rf ~/.claude/skills/modern-web-unslop
 ├── .gitignore
 ├── .github/
 │   └── workflows/
+│       ├── security-scan.yml
 │       └── validate-skill.yml
 ├── assets/
 │   ├── logo.svg
@@ -913,12 +918,14 @@ rm -rf ~/.claude/skills/modern-web-unslop
 │   ├── code-quality.md
 │   ├── eslint.md
 │   ├── forms.md
+│   ├── i18n-rtl.md
 │   ├── modern-css.md
 │   ├── nextjs.md
 │   ├── prettier.md
 │   ├── project-discovery.md
 │   ├── react.md
 │   ├── security-audit.md
+│   ├── seo-metadata.md
 │   ├── svelte5.md
 │   ├── sveltekit.md
 │   ├── testing.md
@@ -929,7 +936,8 @@ rm -rf ~/.claude/skills/modern-web-unslop
 │   ├── vue.md
 │   └── web-performance.md
 ├── scripts/
-│   └── check-skill.mjs
+│   ├── check-skill.mjs
+│   └── scan-danger.mjs
 └── templates/
     ├── audit-report.md
     ├── completion-report.md
@@ -940,6 +948,27 @@ rm -rf ~/.claude/skills/modern-web-unslop
 
 ตรวจความสอดคล้องก่อน commit ด้วย `node scripts/check-skill.mjs`
 CI จะรันให้อัตโนมัติทุก push และ pull request
+
+### ตรวจความปลอดภัยของ repository
+
+[`.github/workflows/security-scan.yml`](.github/workflows/security-scan.yml)
+รันทุก push ไป `main`, pull request, รายสัปดาห์ และสั่งมือได้ แบ่งเป็น 4 งาน:
+
+| งาน | เครื่องมือ | ตรวจอะไร |
+|---|---|---|
+| Skill content | [`scripts/scan-danger.mjs`](scripts/scan-danger.mjs) | secrets, download piped to a shell, `rm -rf` ที่กว้างเกินไป, `chmod 777`, ปิด TLS, workflow injection, unpinned action, `eval` |
+| Secrets | gitleaks | secret ที่หลุดใน git history |
+| GitHub Actions | zizmor | trigger, permission, unpinned action, template injection |
+| CodeQL | CodeQL `security-extended` | ช่องโหว่ใน JavaScript/TypeScript |
+
+สแกนเนอร์ใช้ Node built-ins และไม่ส่งข้อมูลออกเครือข่าย รันเองได้ก่อน commit:
+
+```bash
+node scripts/scan-danger.mjs
+```
+
+ถ้าพบ finding ให้แก้ที่ต้นเหตุ การเพิ่ม `danger-allow` ใช้ได้เฉพาะบรรทัดที่เป็น
+ตัวอย่างในเอกสารที่ตั้งใจให้อันตราย และต้องอธิบายเหตุผลใน review
 
 ---
 
@@ -961,6 +990,8 @@ CI จะรันให้อัตโนมัติทุก push และ p
 - Verification template: [templates/verify-report.md](templates/verify-report.md)
 - Verification scaffold: [templates/verify.spec.ts](templates/verify.spec.ts)
 - CI workflow: [.github/workflows/validate-skill.yml](.github/workflows/validate-skill.yml)
+- Security workflow: [.github/workflows/security-scan.yml](.github/workflows/security-scan.yml)
+- Dangerous content scanner: [scripts/scan-danger.mjs](scripts/scan-danger.mjs)
 - License: [LICENSE](LICENSE)
 
 ---

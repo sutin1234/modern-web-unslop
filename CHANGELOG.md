@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-09
+
+### Added
+
+- `scripts/scan-danger.mjs`, a Node-only scanner for committed secrets,
+  dangerous commands in scripts and Markdown code blocks, unpinned actions, and
+  risky workflow patterns.
+- `.github/workflows/security-scan.yml`, running the scanner, gitleaks, zizmor,
+  and CodeQL on push, pull request, a weekly schedule, and manual dispatch.
+
+### Changed
+
+- `.github/workflows/validate-skill.yml`: actions pinned to full commit SHAs,
+  checkout credentials disabled, and the dangerous content scan added.
+- `README.md`: security badge, workflow and scanner in the repository tree, a
+  security section, and the pinning example updated to `v1.0.5`.
 ## [1.0.4] - 2026-12-09
 
 ### Added
@@ -93,7 +109,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README with installation paths for OpenCode, Claude Code, project scope,
   `npx skills add`, manual copy, and agents without skill support.
 
-[Unreleased]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.4...HEAD
+[Unreleased]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.5...HEAD
+[1.0.5]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.1...v1.0.2
