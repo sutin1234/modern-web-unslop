@@ -5,9 +5,9 @@ description: >
   complexity, generic AI-generated UI, weak typing, inaccessible interactions,
   avoidable performance costs, and low-value tests. Use when planning,
   implementing, reviewing, refactoring, auditing, verifying, or optimizing web
-  projects, especially forms, accessibility, UI verification, and search
-  metadata in projects using Svelte 5, SvelteKit, React, Next.js, Vue, Angular,
-  AnalogJS, TypeScript, Bun, modern CSS, and browser platform APIs.
+  projects, especially forms, accessibility, UI verification, search metadata,
+  and localization in projects using Svelte 5, SvelteKit, React, Next.js, Vue,
+  Angular, AnalogJS, TypeScript, Bun, modern CSS, and browser platform APIs.
 ---
 
 # Modern Web Unslop
@@ -304,6 +304,21 @@ See [references/ui-states.md](references/ui-states.md).
   client-side JavaScript.
 
 See [references/seo-metadata.md](references/seo-metadata.md).
+
+### Internationalization and RTL
+- Keep user-facing strings in a translation source and use ICU for plurals,
+  selects, and interpolation.
+- Never concatenate translated fragments; word order and length change.
+- Format numbers, currencies, dates, and lists with `Intl` and an explicit
+  locale and time zone.
+- Put the locale in the URL and set `<html lang>` and `dir` from the rendered
+  locale.
+- Use logical CSS properties, and mirror directional icons but not logos or
+  media controls.
+- Isolate user-generated text with `<bdi>` or `dir="auto"`.
+- Test a real RTL locale and expect significant text expansion.
+
+See [references/i18n-rtl.md](references/i18n-rtl.md).
 
 ### Performance
 - Measure before optimizing when practical.

@@ -102,7 +102,7 @@ git clone https://github.com/sutin1234/modern-web-unslop.git \
 ```text
 modern-web-unslop/
 ├── SKILL.md                    # แกนหลัก: หลักการ, workflow 5 ขั้น, กฎคุณภาพ
-├── references/                 # เอกสารเชิงลึก 24 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
+├── references/                 # เอกสารเชิงลึก 25 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
 ├── templates/
 │   ├── audit-report.md         # รูปแบบรายงาน audit + scorecard
 │   ├── completion-report.md    # รูปแบบสรุปงานเมื่อเสร็จ
@@ -130,7 +130,7 @@ modern-web-unslop/
 - **Audit mode** — ตรวจและรายงานก่อนแก้
 - **Completion report** — สรุปสิ่งที่เปลี่ยน, check ที่รันจริง, ข้อจำกัด
 
-### References (24 ไฟล์)
+### References (25 ไฟล์)
 
 | หมวด | ไฟล์ | ใช้เมื่อไหร่ |
 |---|---|---|
@@ -155,6 +155,7 @@ modern-web-unslop/
 | UI | [ux-writing.md](references/ux-writing.md) | label/button, error copy, empty state, success message, tone, i18n |
 | UI | [ui-states.md](references/ui-states.md) | loading, empty, error, offline, stale, pending states |
 | SEO | [seo-metadata.md](references/seo-metadata.md) | title/description, canonical, indexing, Open Graph, structured data, sitemap |
+| i18n | [i18n-rtl.md](references/i18n-rtl.md) | locale routing, Intl formatting, plurals, RTL, bidi, testing |
 | Performance | [web-performance.md](references/web-performance.md) | JS/dependency cost, network, images, rendering |
 | Testing | [testing.md](references/testing.md) | เลือก test level, test behavior ไม่ใช่ implementation |
 | Verification | [verify.md](references/verify.md) | รัน Playwright, assert UI, screenshot ชั่วคราวแล้วลบ |
@@ -383,7 +384,7 @@ scp -r user@host:/path/modern-web-unslop \
 ```bash
 ls -la ~/.config/opencode/skills/modern-web-unslop/SKILL.md
 find ~/.config/opencode/skills/modern-web-unslop/references -name '*.md' | wc -l
-# ต้องได้ 24
+# ต้องได้ 25
 find ~/.config/opencode/skills/modern-web-unslop/templates -type f | wc -l
 # ต้องได้ 5 (4 Markdown + 1 Playwright scaffold)
 
@@ -669,6 +670,21 @@ audit security ของโปรเจกต์นี้ตาม references/se
 รายงานสิ่งที่ยืนยันจาก HTML ที่ render จริง และสิ่งที่ยังไม่ได้ทดสอบ
 ```
 
+### 8.17 Internationalization และ RTL
+
+```text
+ตรวจการรองรับหลายภาษาและ RTL ของหน้า dashboard ตาม references/i18n-rtl.md
+
+- ข้อความทั้งหมดมาจาก translation source และใช้ ICU สำหรับ plural/select
+- ไม่ต่อ string จาก fragment และไม่ใช้ข้อความอังกฤษเป็น key
+- ตัวเลข/สกุลเงิน/วันที่/รายการใช้ Intl พร้อม locale และ timeZone ชัดเจน
+- locale อยู่ใน URL และ <html lang> + dir ตรงกับภาษาที่ render จริง
+- layout ใช้ logical properties และเช็ค RTL จริง ไม่ใช่แค่สลับ dir
+- ไอคอนที่มีทิศทาง mirror แต่ logo และ media control ไม่ mirror
+- ข้อความจากผู้ใช้ห่อด้วย <bdi> หรือ dir="auto"
+รายงาน locale ที่ทดสอบแล้ว สิ่งที่ยังไม่ได้ทดสอบ และภาพหน้าจอชั่วคราวที่ลบแล้ว
+```
+
 ---
 
 ## 9. การใช้ templates
@@ -764,6 +780,7 @@ assert user-visible outcome, ดัก `console.error` และ `requestfailed`
 | UX writing | `ux-writing.md` |
 | UI states | `ui-states.md` |
 | SEO / Metadata | `seo-metadata.md` |
+| i18n / RTL | `i18n-rtl.md` |
 | Performance | `web-performance.md` |
 | Testing / Verification | `testing.md`, `verify.md` |
 | ESLint / Prettier | `eslint.md`, `prettier.md` |
@@ -791,17 +808,17 @@ npx skills install --frozen-lockfile
 
 ### ปักหมุดเวอร์ชัน
 
-repo มี tag `v1.0.3` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
+repo มี tag `v1.0.4` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
 ดูประวัติการเปลี่ยนแปลงได้ใน [CHANGELOG.md](CHANGELOG.md)
 
 ```bash
 # ติดตั้งด้วย npx
-npx skills add sutin1234/modern-web-unslop@v1.0.3 \
+npx skills add sutin1234/modern-web-unslop@v1.0.4 \
   --skill modern-web-unslop -a opencode -g -y
 
 # ติดตั้งด้วย Git
 git fetch --tags
-git checkout v1.0.3
+git checkout v1.0.4
 ```
 
 การ checkout tag จะทำให้อยู่สถานะ detached HEAD — กลับไปรับ update ด้วย
@@ -936,6 +953,7 @@ CI จะรันให้อัตโนมัติทุก push และ p
 - UX writing reference: [references/ux-writing.md](references/ux-writing.md)
 - UI states reference: [references/ui-states.md](references/ui-states.md)
 - SEO and metadata reference: [references/seo-metadata.md](references/seo-metadata.md)
+- Internationalization and RTL reference: [references/i18n-rtl.md](references/i18n-rtl.md)
 - Security audit reference: [references/security-audit.md](references/security-audit.md)
 - Audit template: [templates/audit-report.md](templates/audit-report.md)
 - Completion template: [templates/completion-report.md](templates/completion-report.md)
