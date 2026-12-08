@@ -33,6 +33,7 @@ const templates = listFiles("templates");
 const markdownFiles = [
   "README.md",
   "SKILL.md",
+  "CHANGELOG.md",
   ...references.map((name) => `references/${name}`),
   ...templates.filter((name) => name.endsWith(".md")).map((name) => `templates/${name}`),
 ];

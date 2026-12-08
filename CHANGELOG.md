@@ -1,0 +1,51 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- `CHANGELOG.md` and a link from the README so pinned versions have visible
+  history.
+
+## [1.0.1] - 2026-12-08
+
+### Changed
+
+- `SKILL.md`: forms now have a dedicated quality section covering real form
+  submission, labels and autocomplete, server-authoritative validation, error
+  association and focus, preserving user input, server-side duplicate-submission
+  protection, and pending/success/failure states.
+- `SKILL.md`: the Verify workflow now starts from `templates/verify.spec.ts`,
+  asserts user-visible behavior, checks console errors and failed requests,
+  keeps screenshots temporary, and deletes generated artifacts.
+- `SKILL.md`: the skill description now triggers on forms, accessibility, and UI
+  verification in addition to implementation, review, and audit work.
+- `README.md`: pinning example updated to `v1.0.1`.
+
+## [1.0.0] - 2026-12-08
+
+### Added
+
+- Initial public release of the `modern-web-unslop` skill.
+- Five-step workflow: Discover, Plan, Implement, Review, Verify.
+- 21 reference documents covering code quality, architecture, anti-patterns,
+  project discovery, security auditing, ESLint, Prettier, TypeScript, Svelte 5,
+  SvelteKit, React, Next.js, Vue, Angular, AnalogJS, modern CSS, accessibility,
+  forms, web performance, testing, and Playwright verification.
+- Five templates: audit report, completion report, review report, verification
+  report, and Playwright verification scaffold.
+- MIT license.
+- `scripts/check-skill.mjs` and a GitHub Actions workflow that validate
+  frontmatter, relative links, reference and template counts, and README
+  coverage on every push and pull request.
+- README with installation paths for OpenCode, Claude Code, project scope,
+  `npx skills add`, manual copy, and agents without skill support.
+
+[Unreleased]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/sutin1234/modern-web-unslop/releases/tag/v1.0.0

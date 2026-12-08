@@ -742,6 +742,7 @@ npx skills install --frozen-lockfile
 ### ปักหมุดเวอร์ชัน
 
 repo มี tag `v1.0.1` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
+ดูประวัติการเปลี่ยนแปลงได้ใน [CHANGELOG.md](CHANGELOG.md)
 
 ```bash
 # ติดตั้งด้วย npx
@@ -826,6 +827,7 @@ rm -rf ~/.claude/skills/modern-web-unslop
 .
 ├── SKILL.md
 ├── README.md
+├── CHANGELOG.md
 ├── LICENSE
 ├── .gitignore
 ├── .github/
@@ -876,6 +878,7 @@ CI จะรันให้อัตโนมัติทุก push และ p
 
 - Repository: https://github.com/sutin1234/modern-web-unslop
 - Skill entry point: [SKILL.md](SKILL.md)
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Project discovery: [references/project-discovery.md](references/project-discovery.md)
 - Forms reference: [references/forms.md](references/forms.md)
 - Security audit reference: [references/security-audit.md](references/security-audit.md)
