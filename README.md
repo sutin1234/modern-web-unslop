@@ -102,7 +102,7 @@ git clone https://github.com/sutin1234/modern-web-unslop.git \
 ```text
 modern-web-unslop/
 ├── SKILL.md                    # แกนหลัก: หลักการ, workflow 5 ขั้น, กฎคุณภาพ
-├── references/                 # เอกสารเชิงลึก 21 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
+├── references/                 # เอกสารเชิงลึก 23 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
 ├── templates/
 │   ├── audit-report.md         # รูปแบบรายงาน audit + scorecard
 │   ├── completion-report.md    # รูปแบบสรุปงานเมื่อเสร็จ
@@ -123,12 +123,14 @@ modern-web-unslop/
 - **Operating principles 8 ข้อ** — เข้าใจก่อนแก้, แก้ปัญหาจริง, เลือกวิธีเล็กที่สุด,
   เคารพ convention, ใช้ platform ให้คุ้ม, รักษา behavior, ห้ามกุผลการทดสอบ, อธิบาย trade-off
 - **Workflow 5 ขั้น** — Discover → Plan → Implement → Review → Verify
+- **Task sizing** — Quick / Standard / Audit / Verify พร้อมเกณฑ์ escalate
+- **Stop and ask** — หยุดถามเมื่อต้องใช้ credential, production data, หรือเสี่ยงเกินไป
 - **Quality rules** แยกตามด้าน พร้อมลิงก์ไป reference ที่เกี่ยวข้อง
 - **Anti-slop decision test** 6 คำถามก่อนเพิ่มอะไรลงโปรเจกต์
 - **Audit mode** — ตรวจและรายงานก่อนแก้
 - **Completion report** — สรุปสิ่งที่เปลี่ยน, check ที่รันจริง, ข้อจำกัด
 
-### References (21 ไฟล์)
+### References (23 ไฟล์)
 
 | หมวด | ไฟล์ | ใช้เมื่อไหร่ |
 |---|---|---|
@@ -150,6 +152,8 @@ modern-web-unslop/
 | UI | [modern-css.md](references/modern-css.md) | layout, responsive, CSS maintainability |
 | UI | [accessibility.md](references/accessibility.md) | semantic HTML, keyboard, focus, forms, motion |
 | UI | [forms.md](references/forms.md) | label, error association, validation, pending state, progressive enhancement |
+| UI | [ux-writing.md](references/ux-writing.md) | label/button, error copy, empty state, success message, tone, i18n |
+| UI | [ui-states.md](references/ui-states.md) | loading, empty, error, offline, stale, pending states |
 | Performance | [web-performance.md](references/web-performance.md) | JS/dependency cost, network, images, rendering |
 | Testing | [testing.md](references/testing.md) | เลือก test level, test behavior ไม่ใช่ implementation |
 | Verification | [verify.md](references/verify.md) | รัน Playwright, assert UI, screenshot ชั่วคราวแล้วลบ |
@@ -182,6 +186,21 @@ Discover → Plan → Implement → Review → Verify → Completion report
 
 สำหรับ UI: รัน flow จริงใน browser, assert พฤติกรรม, ใช้ screenshot เป็นหลักฐานชั่วคราว
 แล้วลบ artifacts ทั้งหมด จากนั้นรายงานตาม `templates/verify-report.md`
+
+### Task sizing
+
+| ขนาด | ตัวอย่าง | กระบวนการขั้นต่ำ |
+|---|---|---|
+| **Quick** | แก้ข้อความ, style เฉพาะจุด, typo, บั๊กเล็ก | อ่านไฟล์, แก้, รัน check ที่แคบที่สุด, รายงานสั้น |
+| **Standard** | ฟีเจอร์, bug fix, refactor, dependency/config | workflow 5 ขั้น + completion report |
+| **Audit** | review ทั้งโปรเจกต์/PR, security review | ตรวจและรายงานก่อน, แก้เมื่อถูกขอ, ใช้ template ที่ตรง |
+| **Verify** | พิสูจน์ UI flow ใน browser | รัน flow, assert, รายงานด้วย verify template, แก้โค้ดเมื่อถูกขอ |
+
+เพิ่มเป็น Standard เมื่อแตะ trust boundary, เปลี่ยน public behavior, แตะข้อมูล,
+เพิ่ม dependency, หรือ verify ด้วย check ที่มีอยู่ไม่ได้
+
+**Stop and ask** เมื่อต้องใช้ credential, production data, destructive migration,
+scope กำกวม, ไม่มีทาง verify, หรือคำขอขัดกับ security/accessibility
 
 ---
 
@@ -363,7 +382,7 @@ scp -r user@host:/path/modern-web-unslop \
 ```bash
 ls -la ~/.config/opencode/skills/modern-web-unslop/SKILL.md
 find ~/.config/opencode/skills/modern-web-unslop/references -name '*.md' | wc -l
-# ต้องได้ 21
+# ต้องได้ 23
 find ~/.config/opencode/skills/modern-web-unslop/templates -type f | wc -l
 # ต้องได้ 5 (4 Markdown + 1 Playwright scaffold)
 
@@ -622,6 +641,19 @@ audit security ของโปรเจกต์นี้ตาม references/se
 รายงานสิ่งที่ยืนยันได้ และสิ่งที่ยังไม่ได้ทดสอบ
 ```
 
+### 8.15 UX writing และ UI states
+
+```text
+ตรวจข้อความและสถานะ UI ของหน้า checkout ตาม references/ux-writing.md และ ui-states.md
+
+- label/ปุ่มบอก action + object และใช้คำเดียวกันตลอด flow
+- error บอกสาเหตุและทางแก้ ไม่ blame ผู้ใช้
+- empty state แยก first-use กับ no-results และมี action ถัดไป
+- loading/empty/error/offline/stale/pending ครบและไม่ทำให้จอว่าง
+- ข้อความ success บอกว่าเปลี่ยนอะไร ไม่พึ่ง toast อย่างเดียว
+รายงานสิ่งที่ยืนยันได้และสิ่งที่ยังไม่ได้ทดสอบ
+```
+
 ---
 
 ## 9. การใช้ templates
@@ -714,6 +746,8 @@ assert user-visible outcome, ดัก `console.error` และ `requestfailed`
 | TypeScript | `typescript.md` |
 | Modern CSS / A11y | `modern-css.md`, `accessibility.md` |
 | Forms | `forms.md` |
+| UX writing | `ux-writing.md` |
+| UI states | `ui-states.md` |
 | Performance | `web-performance.md` |
 | Testing / Verification | `testing.md`, `verify.md` |
 | ESLint / Prettier | `eslint.md`, `prettier.md` |
@@ -741,17 +775,17 @@ npx skills install --frozen-lockfile
 
 ### ปักหมุดเวอร์ชัน
 
-repo มี tag `v1.0.1` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
+repo มี tag `v1.0.2` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
 ดูประวัติการเปลี่ยนแปลงได้ใน [CHANGELOG.md](CHANGELOG.md)
 
 ```bash
 # ติดตั้งด้วย npx
-npx skills add sutin1234/modern-web-unslop@v1.0.1 \
+npx skills add sutin1234/modern-web-unslop@v1.0.2 \
   --skill modern-web-unslop -a opencode -g -y
 
 # ติดตั้งด้วย Git
 git fetch --tags
-git checkout v1.0.1
+git checkout v1.0.2
 ```
 
 การ checkout tag จะทำให้อยู่สถานะ detached HEAD — กลับไปรับ update ด้วย
@@ -856,6 +890,8 @@ rm -rf ~/.claude/skills/modern-web-unslop
 │   ├── sveltekit.md
 │   ├── testing.md
 │   ├── typescript.md
+│   ├── ui-states.md
+│   ├── ux-writing.md
 │   ├── verify.md
 │   ├── vue.md
 │   └── web-performance.md
@@ -881,6 +917,8 @@ CI จะรันให้อัตโนมัติทุก push และ p
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Project discovery: [references/project-discovery.md](references/project-discovery.md)
 - Forms reference: [references/forms.md](references/forms.md)
+- UX writing reference: [references/ux-writing.md](references/ux-writing.md)
+- UI states reference: [references/ui-states.md](references/ui-states.md)
 - Security audit reference: [references/security-audit.md](references/security-audit.md)
 - Audit template: [templates/audit-report.md](templates/audit-report.md)
 - Completion template: [templates/completion-report.md](templates/completion-report.md)

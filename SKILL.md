@@ -98,6 +98,37 @@ artifact afterwards. Report the result with
 
 If a check cannot be run, state why. Do not fabricate results.
 
+## Task sizing
+
+Match the process to the risk. Do not run the full workflow for a change that
+does not need it, and do not skip discovery for a change that crosses a
+boundary.
+
+| Size | Examples | Minimum process |
+|---|---|---|
+| Quick | Copy fix, isolated style change, typo, single small bug | Read the file, make the change, run the narrowest relevant check, report concisely |
+| Standard | Feature, bug fix, refactor, dependency or configuration change | Full five-step workflow and completion report |
+| Audit | Project or PR review, security review | Inspect and report first; modify only when asked; use the matching template |
+| Verify | Prove a UI flow in a browser | Run the flow, assert, report with the verification template; change code only when asked |
+
+Escalate a Quick task to Standard when it crosses a trust boundary, changes
+public behavior, touches data, adds a dependency, or cannot be verified with
+the checks already in the project.
+
+## Stop and ask
+
+Pause and ask before proceeding when:
+
+- The task needs credentials, production data, or a destructive data change.
+- Scope is ambiguous or conflicts with a documented project convention.
+- The change requires a new dependency, a migration without rollback, or an
+  infrastructure change outside the repository.
+- A high-risk behavior has no test and cannot be verified with existing checks.
+- Two requirements cannot both be satisfied.
+- The requested change would weaken security or accessibility.
+
+State the blocker and the options. Do not guess and continue.
+
 ## Quality rules
 
 ### Code quality
@@ -234,6 +265,30 @@ See [references/modern-css.md](references/modern-css.md) and
 - Keep pending, success, and failure states visible and distinguishable.
 
 See [references/forms.md](references/forms.md).
+
+### UX writing
+- Write for the task: name the action and its object, and keep one term per
+  concept.
+- Make errors state what happened and what to do next; do not blame the user.
+- Explain empty states and offer a next action; distinguish first use from no
+  results.
+- Confirm what changed after success; do not rely on a toast alone.
+- Keep copy plain, translatable, and free of humor in failures.
+- Localize dates, numbers, plurals, and currencies instead of hardcoding
+  formats.
+
+See [references/ux-writing.md](references/ux-writing.md).
+
+### UI states
+- Design idle, loading, empty, success, error, offline, and stale states before
+  the happy path.
+- Keep loading scoped; avoid blank screens and infinite spinners.
+- Distinguish first-use empty, no results, and permission-limited views.
+- Preserve user input across errors and offer a bounded retry.
+- Explain disabled and pending controls; never show success before it happens.
+- Announce state changes accessibly and without relying on color alone.
+
+See [references/ui-states.md](references/ui-states.md).
 
 ### Performance
 - Measure before optimizing when practical.

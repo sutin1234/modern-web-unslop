@@ -7,10 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-09
+
 ### Added
 
+- `references/ux-writing.md` covering labels, error copy, empty states,
+  confirmations, tone, and localization-friendly writing.
+- `references/ui-states.md` covering idle, loading, empty, success, error,
+  offline, stale, and pending states, including accessibility requirements.
+- `SKILL.md`: task sizing for Quick, Standard, Audit, and Verify work, plus
+  explicit conditions for stopping to ask.
+- `README.md`: task sizing table, UX writing and UI states references, and a
+  use case for auditing copy and UI states.
 - `CHANGELOG.md` and a link from the README so pinned versions have visible
   history.
+
+### Changed
+
+- `SKILL.md`: UX writing and UI states now have dedicated quality sections.
+- `README.md`: pinning example updated to `v1.0.2`.
 
 ## [1.0.1] - 2026-12-08
 
@@ -46,6 +61,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README with installation paths for OpenCode, Claude Code, project scope,
   `npx skills add`, manual copy, and agents without skill support.
 
-[Unreleased]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/sutin1234/modern-web-unslop/releases/tag/v1.0.0
