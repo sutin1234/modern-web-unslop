@@ -4,9 +4,10 @@ description: >
   Improve the quality of modern web applications by preventing unnecessary
   complexity, generic AI-generated UI, weak typing, inaccessible interactions,
   avoidable performance costs, and low-value tests. Use when planning,
-  implementing, reviewing, refactoring, auditing, or optimizing web projects,
-  especially those using Svelte 5, SvelteKit, React, Next.js, Vue, Angular,
-  AnalogJS, TypeScript, Bun, modern CSS, and browser platform APIs.
+  implementing, reviewing, refactoring, auditing, verifying, or optimizing web
+  projects, especially forms, accessibility, and UI verification in projects
+  using Svelte 5, SvelteKit, React, Next.js, Vue, Angular, AnalogJS,
+  TypeScript, Bun, modern CSS, and browser platform APIs.
 ---
 
 # Modern Web Unslop
@@ -87,9 +88,11 @@ Run the narrowest useful checks, then broader checks when appropriate:
 - Accessibility or performance tooling when available and relevant.
 
 For UI changes, exercise the flow in a real browser rather than trusting
-visual inspection. When the project has Playwright, assert user-visible
-behavior and capture temporary screenshots as supporting evidence, then delete
-the generated artifacts. Report the result with
+visual inspection. When the project already has Playwright, start from the
+optional [templates/verify.spec.ts](templates/verify.spec.ts) scaffold, assert
+user-visible behavior, check console errors and failed requests, and keep
+screenshots in a temporary directory. Delete the spec and every generated
+artifact afterwards. Report the result with
 [templates/verify-report.md](templates/verify-report.md). See
 [references/verify.md](references/verify.md).
 
@@ -212,15 +215,25 @@ See [references/typescript.md](references/typescript.md).
 - Establish hierarchy with typography, spacing, alignment, and contrast.
 - Use semantic HTML before custom ARIA.
 - Ensure keyboard access, visible focus, understandable labels, and useful errors.
-- Treat forms as a complete flow: labels, error association, pending state,
-  duplicate-submission protection, and a working server path.
 - Support responsive layouts, zoom, and reduced motion.
 - Avoid decorative gradients, glass effects, excessive cards, and animation unless
   they serve a clear design purpose.
 
-See [references/modern-css.md](references/modern-css.md),
-[references/accessibility.md](references/accessibility.md), and
-[references/forms.md](references/forms.md).
+See [references/modern-css.md](references/modern-css.md) and
+[references/accessibility.md](references/accessibility.md).
+
+### Forms
+- Start from a real `<form>` with named controls and a working server path;
+  JavaScript enhances it rather than replacing it.
+- Give every control a visible label and correct `autocomplete` and input type.
+- Treat server validation as authoritative and keep client rules in sync.
+- Associate errors with fields, summarize them for long forms, and move focus
+  after a failed submit.
+- Preserve user input after validation, network, and server errors.
+- Prevent duplicate submissions on the server, not only by disabling a button.
+- Keep pending, success, and failure states visible and distinguishable.
+
+See [references/forms.md](references/forms.md).
 
 ### Performance
 - Measure before optimizing when practical.
@@ -248,11 +261,6 @@ See [references/testing.md](references/testing.md).
 - Back behavioral claims with assertions, and use screenshots only as
   temporary supporting evidence.
 - Delete screenshots, traces, reports, and temporary specs after the check.
-
-When Playwright is already installed, start from the optional
-[templates/verify.spec.ts](templates/verify.spec.ts) scaffold. It captures
-console and network failures, writes screenshots to the OS temp directory,
-and removes them after the run.
 
 See [references/verify.md](references/verify.md).
 
