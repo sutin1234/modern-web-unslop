@@ -1,11 +1,18 @@
-# Modern Web Unslop
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-banner-dark.svg">
+    <img src="assets/logo-banner.svg" alt="Modern Web Unslop" width="720">
+  </picture>
+</p>
 
-Skill สำหรับ agent ที่ช่วยให้งานเว็บสมัยใหม่ **ถูกต้อง เข้าใจง่าย เข้าถึงได้ และไม่ over-engineer**
-โดยเฉพาะโปรเจกต์ที่ใช้ Svelte 5, SvelteKit, React, Next.js, Vue, Angular, AnalogJS,
-TypeScript, Bun, modern CSS และ browser platform APIs
+<h1 align="center">Modern Web Unslop</h1>
 
-แนวคิดหลัก: จำนวนโค้ดที่มากขึ้น, abstraction ที่มากขึ้น, dependency ที่มากขึ้น
-หรือ decoration ที่มากขึ้น **ไม่เท่ากับงานที่ดีขึ้น**
+<p align="center">Skill สำหรับ agent ที่ช่วยให้งานเว็บสมัยใหม่ <strong>ถูกต้อง เข้าใจง่าย เข้าถึงได้ และไม่ over-engineer</strong><br>
+โดยเฉพาะโปรเจกต์ที่ใช้ Svelte 5, SvelteKit, React, Next.js, Vue, Angular, AnalogJS,<br>
+TypeScript, Bun, modern CSS และ browser platform APIs</p>
+
+<p align="center">แนวคิดหลัก: จำนวนโค้ดที่มากขึ้น, abstraction ที่มากขึ้น, dependency ที่มากขึ้น<br>
+หรือ decoration ที่มากขึ้น <strong>ไม่เท่ากับงานที่ดีขึ้น</strong></p>
 
 - **ไม่ใช่ framework** — เป็นชุดคำสั่งและเอกสารให้ agent ใช้ตัดสินใจ
 - **ไม่ต้องติดตั้ง dependency** — เป็น Markdown ล้วน
@@ -92,6 +99,10 @@ modern-web-unslop/
 ├── templates/
 │   ├── audit-report.md         # รูปแบบรายงาน audit + scorecard
 │   └── verify-report.md        # รูปแบบรายงานผล verify UI ด้วย Playwright
+├── assets/                     # logo และ banner
+│   ├── logo.svg
+│   ├── logo-banner.svg
+│   └── logo-banner-dark.svg
 └── README.md
 ```
 
@@ -738,6 +749,10 @@ rm -rf ~/.claude/skills/modern-web-unslop
 ├── SKILL.md
 ├── README.md
 ├── .gitignore
+├── assets/
+│   ├── logo.svg
+│   ├── logo-banner.svg
+│   └── logo-banner-dark.svg
 ├── references/
 │   ├── accessibility.md
 │   ├── analogjs.md
