@@ -95,12 +95,13 @@ git clone https://github.com/sutin1234/modern-web-unslop.git \
 ```text
 modern-web-unslop/
 ├── SKILL.md                    # แกนหลัก: หลักการ, workflow 5 ขั้น, กฎคุณภาพ
-├── references/                 # เอกสารเชิงลึก 20 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
+├── references/                 # เอกสารเชิงลึก 21 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
 ├── templates/
 │   ├── audit-report.md         # รูปแบบรายงาน audit + scorecard
 │   ├── completion-report.md    # รูปแบบสรุปงานเมื่อเสร็จ
 │   ├── review-report.md        # รูปแบบรายงาน code review
-│   └── verify-report.md        # รูปแบบรายงานผล verify UI ด้วย Playwright
+│   ├── verify-report.md        # รูปแบบรายงานผล verify UI ด้วย Playwright
+│   └── verify.spec.ts          # scaffold ชั่วคราวสำหรับรัน Playwright
 ├── assets/                     # logo และ banner
 │   ├── logo.svg
 │   ├── logo-banner.svg
@@ -118,7 +119,7 @@ modern-web-unslop/
 - **Audit mode** — ตรวจและรายงานก่อนแก้
 - **Completion report** — สรุปสิ่งที่เปลี่ยน, check ที่รันจริง, ข้อจำกัด
 
-### References (20 ไฟล์)
+### References (21 ไฟล์)
 
 | หมวด | ไฟล์ | ใช้เมื่อไหร่ |
 |---|---|---|
@@ -139,11 +140,12 @@ modern-web-unslop/
 | Angular | [analogjs.md](references/analogjs.md) | file-based routing, `.server.ts`, SSR/SSG, API routes |
 | UI | [modern-css.md](references/modern-css.md) | layout, responsive, CSS maintainability |
 | UI | [accessibility.md](references/accessibility.md) | semantic HTML, keyboard, focus, forms, motion |
+| UI | [forms.md](references/forms.md) | label, error association, validation, pending state, progressive enhancement |
 | Performance | [web-performance.md](references/web-performance.md) | JS/dependency cost, network, images, rendering |
 | Testing | [testing.md](references/testing.md) | เลือก test level, test behavior ไม่ใช่ implementation |
 | Verification | [verify.md](references/verify.md) | รัน Playwright, assert UI, screenshot ชั่วคราวแล้วลบ |
 
-### Templates (4 ไฟล์)
+### Templates (5 ไฟล์)
 
 | ไฟล์ | ใช้เมื่อไหร่ |
 |---|---|
@@ -151,6 +153,7 @@ modern-web-unslop/
 | [completion-report.md](templates/completion-report.md) | สรุปงาน: changes, decisions, checks, limitations |
 | [review-report.md](templates/review-report.md) | รายงาน code review: findings, required/recommended/nits |
 | [verify-report.md](templates/verify-report.md) | รายงานผล UI verification: flows, assertions, console/network, cleanup |
+| [verify.spec.ts](templates/verify.spec.ts) | scaffold Playwright: assert outcome, เก็บ console/network, screenshot ลง temp แล้วลบ |
 
 ---
 
@@ -351,9 +354,9 @@ scp -r user@host:/path/modern-web-unslop \
 ```bash
 ls -la ~/.config/opencode/skills/modern-web-unslop/SKILL.md
 find ~/.config/opencode/skills/modern-web-unslop/references -name '*.md' | wc -l
-# ต้องได้ 20
-find ~/.config/opencode/skills/modern-web-unslop/templates -name '*.md' | wc -l
-# ต้องได้ 4
+# ต้องได้ 21
+find ~/.config/opencode/skills/modern-web-unslop/templates -type f | wc -l
+# ต้องได้ 5 (4 Markdown + 1 Playwright scaffold)
 
 # ถ้าติดตั้งด้วย npx skills
 npx skills list
@@ -598,6 +601,18 @@ audit security ของโปรเจกต์นี้ตาม references/se
 รัน lint จริงแล้วรายงานผล
 ```
 
+### 8.14 ฟอร์ม
+
+```text
+ตรวจฟอร์มสมัครสมาชิกตาม references/forms.md
+
+- label, autocomplete, input type และ error association
+- server validation เป็นแหล่งความจริง และ client rule ตรงกัน
+- pending state, duplicate submit, การเก็บค่าที่ผู้ใช้กรอกเมื่อ error
+- ทดสอบ keyboard flow และโฟกัสหลัง submit ไม่ผ่าน
+รายงานสิ่งที่ยืนยันได้ และสิ่งที่ยังไม่ได้ทดสอบ
+```
+
 ---
 
 ## 9. การใช้ templates
@@ -641,6 +656,18 @@ Template บังคับให้ยืนยันว่า screenshots/trac
 
 เหมาะกับ PR review ที่ไม่ต้องการ scorecard แบบ audit เต็มรูปแบบ
 
+### Verification scaffold
+
+```text
+ใช้ templates/verify.spec.ts เป็นจุดเริ่มต้น
+แทนที่ flow/selector ด้วยชื่อ accessible จริงของโปรเจกต์
+รันแล้วลบ spec พร้อม artifacts ก่อนสรุปผล
+```
+
+Scaffold นี้ใช้ได้เฉพาะเมื่อโปรเจกต์มี Playwright อยู่แล้ว:
+assert user-visible outcome, ดัก `console.error` และ `requestfailed`,
+เก็บ screenshot ลง OS temp และลบใน `afterAll`
+
 ---
 
 ## 10. Prompt ที่ควรหลีกเลี่ยง
@@ -677,6 +704,7 @@ Template บังคับให้ยืนยันว่า screenshots/trac
 | AnalogJS | `analogjs.md` |
 | TypeScript | `typescript.md` |
 | Modern CSS / A11y | `modern-css.md`, `accessibility.md` |
+| Forms | `forms.md` |
 | Performance | `web-performance.md` |
 | Testing / Verification | `testing.md`, `verify.md` |
 | ESLint / Prettier | `eslint.md`, `prettier.md` |
@@ -784,6 +812,7 @@ rm -rf ~/.claude/skills/modern-web-unslop
 │   ├── architecture.md
 │   ├── code-quality.md
 │   ├── eslint.md
+│   ├── forms.md
 │   ├── modern-css.md
 │   ├── nextjs.md
 │   ├── prettier.md
@@ -801,7 +830,8 @@ rm -rf ~/.claude/skills/modern-web-unslop
     ├── audit-report.md
     ├── completion-report.md
     ├── review-report.md
-    └── verify-report.md
+    ├── verify-report.md
+    └── verify.spec.ts
 ```
 
 ---
@@ -811,8 +841,10 @@ rm -rf ~/.claude/skills/modern-web-unslop
 - Repository: https://github.com/sutin1234/modern-web-unslop
 - Skill entry point: [SKILL.md](SKILL.md)
 - Project discovery: [references/project-discovery.md](references/project-discovery.md)
+- Forms reference: [references/forms.md](references/forms.md)
 - Security audit reference: [references/security-audit.md](references/security-audit.md)
 - Audit template: [templates/audit-report.md](templates/audit-report.md)
 - Completion template: [templates/completion-report.md](templates/completion-report.md)
 - Review template: [templates/review-report.md](templates/review-report.md)
 - Verification template: [templates/verify-report.md](templates/verify-report.md)
+- Verification scaffold: [templates/verify.spec.ts](templates/verify.spec.ts)

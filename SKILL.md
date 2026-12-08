@@ -212,12 +212,15 @@ See [references/typescript.md](references/typescript.md).
 - Establish hierarchy with typography, spacing, alignment, and contrast.
 - Use semantic HTML before custom ARIA.
 - Ensure keyboard access, visible focus, understandable labels, and useful errors.
+- Treat forms as a complete flow: labels, error association, pending state,
+  duplicate-submission protection, and a working server path.
 - Support responsive layouts, zoom, and reduced motion.
 - Avoid decorative gradients, glass effects, excessive cards, and animation unless
   they serve a clear design purpose.
 
-See [references/modern-css.md](references/modern-css.md) and
-[references/accessibility.md](references/accessibility.md).
+See [references/modern-css.md](references/modern-css.md),
+[references/accessibility.md](references/accessibility.md), and
+[references/forms.md](references/forms.md).
 
 ### Performance
 - Measure before optimizing when practical.
@@ -245,6 +248,11 @@ See [references/testing.md](references/testing.md).
 - Back behavioral claims with assertions, and use screenshots only as
   temporary supporting evidence.
 - Delete screenshots, traces, reports, and temporary specs after the check.
+
+When Playwright is already installed, start from the optional
+[templates/verify.spec.ts](templates/verify.spec.ts) scaffold. It captures
+console and network failures, writes screenshots to the OS temp directory,
+and removes them after the run.
 
 See [references/verify.md](references/verify.md).
 
