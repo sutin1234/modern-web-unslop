@@ -14,6 +14,9 @@
   <a href="https://github.com/sutin1234/modern-web-unslop/actions/workflows/security-scan.yml">
     <img src="https://github.com/sutin1234/modern-web-unslop/actions/workflows/security-scan.yml/badge.svg" alt="Security scan">
   </a>
+  <a href="https://github.com/sutin1234/modern-web-unslop/actions/workflows/prompt-injection-scan.yml">
+    <img src="https://github.com/sutin1234/modern-web-unslop/actions/workflows/prompt-injection-scan.yml/badge.svg" alt="Prompt injection scan">
+  </a>
 </p>
 
 <p align="center">Skill สำหรับ agent ที่ช่วยให้งานเว็บสมัยใหม่ <strong>ถูกต้อง เข้าใจง่าย เข้าถึงได้ และไม่ over-engineer</strong><br>
@@ -113,8 +116,9 @@ modern-web-unslop/
 │   ├── verify-report.md        # รูปแบบรายงานผล verify UI ด้วย Playwright
 │   └── verify.spec.ts          # scaffold ชั่วคราวสำหรับรัน Playwright
 ├── scripts/
-│   ├── check-skill.mjs         # ตรวจ frontmatter, links, counts (ใช้ใน CI)
-│   └── scan-danger.mjs         # สแกน secrets, command อันตราย, workflow
+│   ├── check-skill.mjs           # ตรวจ frontmatter, links, counts (ใช้ใน CI)
+│   ├── scan-danger.mjs           # สแกน secrets, command อันตราย, workflow
+│   └── scan-prompt-injection.mjs # สแกนคำสั่งแอบแฝงในเนื้อหา skill
 ├── assets/                     # logo และ banner
 │   ├── logo.svg
 │   ├── logo-banner.svg
@@ -812,17 +816,17 @@ npx skills install --frozen-lockfile
 
 ### ปักหมุดเวอร์ชัน
 
-repo มี tag `v1.0.5` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
+repo มี tag `v1.0.6` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
 ดูประวัติการเปลี่ยนแปลงได้ใน [CHANGELOG.md](CHANGELOG.md)
 
 ```bash
 # ติดตั้งด้วย npx
-npx skills add sutin1234/modern-web-unslop@v1.0.5 \
+npx skills add sutin1234/modern-web-unslop@v1.0.6 \
   --skill modern-web-unslop -a opencode -g -y
 
 # ติดตั้งด้วย Git
 git fetch --tags
-git checkout v1.0.5
+git checkout v1.0.6
 ```
 
 การ checkout tag จะทำให้อยู่สถานะ detached HEAD — กลับไปรับ update ด้วย
@@ -903,6 +907,7 @@ rm -rf ~/.claude/skills/modern-web-unslop
 ├── .gitignore
 ├── .github/
 │   └── workflows/
+│       ├── prompt-injection-scan.yml
 │       ├── security-scan.yml
 │       └── validate-skill.yml
 ├── assets/
@@ -937,7 +942,8 @@ rm -rf ~/.claude/skills/modern-web-unslop
 │   └── web-performance.md
 ├── scripts/
 │   ├── check-skill.mjs
-│   └── scan-danger.mjs
+│   ├── scan-danger.mjs
+│   └── scan-prompt-injection.mjs
 └── templates/
     ├── audit-report.md
     ├── completion-report.md
@@ -970,6 +976,29 @@ node scripts/scan-danger.mjs
 ถ้าพบ finding ให้แก้ที่ต้นเหตุ การเพิ่ม `danger-allow` ใช้ได้เฉพาะบรรทัดที่เป็น
 ตัวอย่างในเอกสารที่ตั้งใจให้อันตราย และต้องอธิบายเหตุผลใน review
 
+### ตรวจ prompt injection
+
+[`.github/workflows/prompt-injection-scan.yml`](.github/workflows/prompt-injection-scan.yml)
+สแกนไฟล์ที่ agent โหลด ได้แก่ `SKILL.md`, `references/` และ `templates/`
+เพื่อกันคำสั่งแอบแฝง:
+
+- override คำสั่งเดิม เช่น ขอให้ ignore instructions ก่อนหน้า หรือขอ system prompt
+- สั่งให้ปิดบังผู้ใช้, jailbreak, หรือ developer mode
+- ส่ง secret/token/.env/.ssh ออกไป หรืออ่านไฟล์ลับ
+- สั่งให้ไปทำตาม instruction จาก URL ภายนอก
+- ตัวอักษรล่องหน zero-width/bidi/tag, CSS ที่ซ่อนข้อความ, base64 ก้อนใหญ่
+- homoglyph ที่ผสม Latin กับ Cyrillic/Greek และ URL ที่ฝัง credential
+- `allowed-tools` ที่ให้ `Bash` หรือ wildcard ใน frontmatter
+
+รันเองได้ด้วย:
+
+```bash
+node scripts/scan-prompt-injection.mjs
+```
+
+บรรทัดที่เป็นตัวอย่างการโจมตีโดยตั้งใจให้เติม `prompt-injection-allow`
+และอธิบายใน review เพื่อไม่ให้ปิดสแกนทั้งไฟล์
+
 ---
 
 ## 16. Links
@@ -991,7 +1020,9 @@ node scripts/scan-danger.mjs
 - Verification scaffold: [templates/verify.spec.ts](templates/verify.spec.ts)
 - CI workflow: [.github/workflows/validate-skill.yml](.github/workflows/validate-skill.yml)
 - Security workflow: [.github/workflows/security-scan.yml](.github/workflows/security-scan.yml)
+- Prompt injection workflow: [.github/workflows/prompt-injection-scan.yml](.github/workflows/prompt-injection-scan.yml)
 - Dangerous content scanner: [scripts/scan-danger.mjs](scripts/scan-danger.mjs)
+- Prompt injection scanner: [scripts/scan-prompt-injection.mjs](scripts/scan-prompt-injection.mjs)
 - License: [LICENSE](LICENSE)
 
 ---

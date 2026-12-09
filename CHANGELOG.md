@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-09
+
+### Added
+
+- `scripts/scan-prompt-injection.mjs`, a Node-only scanner for instruction
+  overrides, hidden behavior, secret exfiltration, remote instructions,
+  invisible or confusable characters, hidden CSS, and broad tool grants in
+  `SKILL.md` frontmatter.
+- `.github/workflows/prompt-injection-scan.yml`, running the scanner on pull
+  requests that touch skill content and on every push to `main`.
+
+### Changed
+
+- `README.md`: prompt injection badge, workflow and scanner in the repository
+  tree, a prompt injection section, and the pinning example updated to `v1.0.6`.
+
 ## [1.0.5] - 2026-12-09
 
 ### Added
@@ -23,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   checkout credentials disabled, and the dangerous content scan added.
 - `README.md`: security badge, workflow and scanner in the repository tree, a
   security section, and the pinning example updated to `v1.0.5`.
+
 ## [1.0.4] - 2026-12-09
 
 ### Added
@@ -109,7 +126,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README with installation paths for OpenCode, Claude Code, project scope,
   `npx skills add`, manual copy, and agents without skill support.
 
-[Unreleased]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.5...HEAD
+[Unreleased]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.6...HEAD
+[1.0.6]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.2...v1.0.3

@@ -1,0 +1,40 @@
+name: Prompt injection scan
+
+on:
+  pull_request:
+    paths:
+      - "SKILL.md"
+      - "references/**"
+      - "templates/**"
+      - "scripts/scan-prompt-injection.mjs"
+      - ".github/workflows/prompt-injection-scan.yml"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: prompt-injection-scan-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scan:
+    name: Scan skill instructions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Scan skill content for injected instructions
+        run: node scripts/scan-prompt-injection.mjs
