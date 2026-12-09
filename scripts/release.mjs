@@ -36,7 +36,13 @@ const run = (command, commandArgs = [], options = {}) => {
     console.log(`  $ ${command} ${commandArgs.join(" ")}`.trimEnd());
     return "";
   }
-  return execFileSync(command, commandArgs, { cwd: root, encoding: "utf8", stdio: options.stdio }).trim();
+  const result = execFileSync(command, commandArgs, {
+    cwd: root,
+    encoding: "utf8",
+    stdio: options.stdio,
+  });
+  // Commands with inherited stdio return null instead of captured output.
+  return typeof result === "string" ? result.trim() : "";
 };
 
 const fail = (message) => {
