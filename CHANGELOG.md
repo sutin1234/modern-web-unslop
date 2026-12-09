@@ -27,6 +27,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `scripts/publish.mjs`: uses `NPM_TOKEN` from the environment (overriding
+  `~/.npmrc` through a temporary userconfig) so publishing works without an
+  interactive 2FA prompt; `NPM_REGISTRY` overrides the target registry.
 - `README.md`: installation subsections renumbered and the pinning example
   kept at `v1.0.6` until the npm package is live.
 - Fix release script when a step inherits stdio

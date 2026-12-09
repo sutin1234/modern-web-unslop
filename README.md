@@ -1008,7 +1008,7 @@ rm -rf ~/.claude/skills/modern-web-unslop
 | `npm run readme` | sync จำนวน reference/template และ version pin ใน README จาก tag ล่าสุดและ `package.json` |
 | `npm run changelog -- 1.0.8` | สร้างหรือเติม section changelog จาก commits ตั้งแต่ tag ล่าสุด (เพิ่ม `--dry-run` เพื่อดูผลก่อน) |
 | `npm run release -- patch` | bump version → อัปเดต changelog/README → commit → สร้าง tag → push (`major`, `minor`, `patch`, หรือ version ตรง ๆ; เพิ่ม `--dry-run` ได้) |
-| `npm run publish:npm` | preflight (changelog, tag, check-skill, npm auth) แล้ว `npm publish --access public` (`--dry-run`, `--otp <code>` ได้) |
+| `npm run publish:npm` | preflight (changelog, tag, check-skill, npm auth) แล้ว `npm publish --access public` (`--dry-run`, `--otp <code>` ได้; ถ้าตั้ง `NPM_TOKEN` ใน env จะใช้ token นั้นแทน `~/.npmrc`) |
 
 ปกติใช้แค่ `npm run release` แล้วตามด้วย `npm run publish:npm` — script ที่เหลือมีไว้
 เมื่อต้อง sync เอกสารหรือตรวจก่อน commit และ `npm run check` จะถูกรันใน CI

@@ -8,8 +8,14 @@
  * - check-skill passes.
  * - npm authentication is available.
  *
+ * Authentication:
+ * - NPM_TOKEN in the environment (granular token with "bypass 2FA") is used
+ *   through a temporary userconfig, so it overrides ~/.npmrc for this run.
+ * - Otherwise the existing npm login (~/.npmrc) is used; pass --otp for 2FA.
+ *
  * Usage:
  *   npm run publish:npm
+ *   NPM_TOKEN=npm_xxx npm run publish:npm
  *   npm run publish:npm -- --dry-run
  *   npm run publish:npm -- --otp 123456
  *   npm run publish:npm -- --tag next --allow-untagged
@@ -17,7 +23,8 @@
  * Uses Node built-ins only, so it works on a clean checkout with no install.
  */
 import { execFileSync, spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -42,6 +49,24 @@ const fail = (message) => {
   console.error(`publish: ${message}`);
   process.exit(1);
 };
+
+// NPM_TOKEN wins over ~/.npmrc so CI and throwaway shells do not depend on a
+// prior `npm login`. The token is referenced by variable name, never written to
+// disk in plaintext, and the temporary config is removed on exit.
+const token = process.env.NPM_TOKEN?.trim();
+const registry = (process.env.NPM_REGISTRY ?? "https://registry.npmjs.org/").replace(/\/+$/, "");
+const npmConfigArgs = [];
+let tokenConfigDir;
+
+if (token) {
+  const authKey = `${registry.replace(/^https?:/, "")}/:_authToken`;
+  tokenConfigDir = mkdtempSync(join(tmpdir(), "npm-publish-"));
+  const userconfig = join(tokenConfigDir, ".npmrc");
+  writeFileSync(userconfig, `registry=${registry}\n${authKey}=\${NPM_TOKEN}\n`, { mode: 0o600 });
+  npmConfigArgs.push("--userconfig", userconfig);
+  process.on("exit", () => rmSync(tokenConfigDir, { recursive: true, force: true }));
+  console.log(`publish: using NPM_TOKEN from environment (${registry})`);
+}
 
 const changelog = readFileSync(join(root, "CHANGELOG.md"), "utf8");
 const section = changelog.match(new RegExp(`^## \\[${pkg.version.replaceAll(".", "\\.")}\\][^\\n]*`, "m"));
@@ -69,14 +94,18 @@ execFileSync("node", ["scripts/check-skill.mjs"], { cwd: root, stdio: "inherit" 
 
 if (!dryRun) {
   try {
-    const user = execFileSync("npm", ["whoami"], { cwd: root, encoding: "utf8" }).trim();
+    const user = execFileSync("npm", ["whoami", ...npmConfigArgs], { cwd: root, encoding: "utf8" }).trim();
     console.log(`publish: authenticated as ${user}`);
   } catch {
-    fail("not logged in to npm. Run \`npm login\` (or set NODE_AUTH_TOKEN) first.");
+    fail(
+      token
+        ? "NPM_TOKEN was rejected by the registry (expired, revoked, or lacking publish rights)."
+        : "not logged in to npm. Run \`npm login\` or set NPM_TOKEN first.",
+    );
   }
 }
 
-const publishArgs = ["publish", "--access", "public"];
+const publishArgs = ["publish", "--access", "public", ...npmConfigArgs];
 if (dryRun) publishArgs.push("--dry-run");
 if (otp) publishArgs.push("--otp", otp);
 if (distTag) publishArgs.push("--tag", distTag);
