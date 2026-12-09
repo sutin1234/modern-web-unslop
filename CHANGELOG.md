@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `scripts/update-readme.mjs`, `scripts/update-changelog.mjs`,
+  `scripts/release.mjs`, and `scripts/publish.mjs`, plus `npm run` entries
+  that sync README counts and version pins, build changelog sections from
+  commits, cut a release (bump, commit, tag, push), and publish to npm with
+  preflight checks.
 - `package.json`, packaging the skill for npm as `modern-web-unslop` with
   `SKILL.md`, `references/`, `templates/`, `assets/`, `README.md`,
   `CHANGELOG.md`, and `LICENSE`.

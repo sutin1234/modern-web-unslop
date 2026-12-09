@@ -118,6 +118,10 @@ modern-web-unslop/
 │   └── verify.spec.ts          # scaffold ชั่วคราวสำหรับรัน Playwright
 ├── scripts/
 │   ├── check-skill.mjs           # ตรวจ frontmatter, links, counts (ใช้ใน CI)
+│   ├── update-readme.mjs         # sync version pins และจำนวน reference/template
+│   ├── update-changelog.mjs      # สร้าง section changelog จาก commits
+│   ├── release.mjs               # bump version, commit, tag, push
+│   ├── publish.mjs               # preflight แล้ว publish ขึ้น npm
 │   ├── scan-danger.mjs           # สแกน secrets, command อันตราย, workflow
 │   └── scan-prompt-injection.mjs # สแกนคำสั่งแอบแฝงในเนื้อหา skill
 ├── assets/                     # logo และ banner
@@ -980,6 +984,10 @@ rm -rf ~/.claude/skills/modern-web-unslop
 │   └── web-performance.md
 ├── scripts/
 │   ├── check-skill.mjs
+│   ├── update-readme.mjs
+│   ├── update-changelog.mjs
+│   ├── release.mjs
+│   ├── publish.mjs
 │   ├── scan-danger.mjs
 │   └── scan-prompt-injection.mjs
 └── templates/
@@ -990,8 +998,21 @@ rm -rf ~/.claude/skills/modern-web-unslop
     └── verify.spec.ts
 ```
 
-ตรวจความสอดคล้องก่อน commit ด้วย `node scripts/check-skill.mjs`
-CI จะรันให้อัตโนมัติทุก push และ pull request
+### Development scripts
+
+ทุก script เป็น Node built-ins ล้วน ไม่มี dependency และใช้ได้กับ Node.js 22+
+
+| คำสั่ง | ทำอะไร |
+|---|---|
+| `npm run check` | ตรวจ frontmatter, links, counts, และ reference/template ที่ยังไม่ถูกอ้างใน README |
+| `npm run readme` | sync จำนวน reference/template และ version pin ใน README จาก tag ล่าสุดและ `package.json` |
+| `npm run changelog -- 1.0.8` | สร้างหรือเติม section changelog จาก commits ตั้งแต่ tag ล่าสุด (เพิ่ม `--dry-run` เพื่อดูผลก่อน) |
+| `npm run release -- patch` | bump version → อัปเดต changelog/README → commit → สร้าง tag → push (`major`, `minor`, `patch`, หรือ version ตรง ๆ; เพิ่ม `--dry-run` ได้) |
+| `npm run publish:npm` | preflight (changelog, tag, check-skill, npm auth) แล้ว `npm publish --access public` (`--dry-run`, `--otp <code>` ได้) |
+
+ปกติใช้แค่ `npm run release` แล้วตามด้วย `npm run publish:npm` — script ที่เหลือมีไว้
+เมื่อต้อง sync เอกสารหรือตรวจก่อน commit และ `npm run check` จะถูกรันใน CI
+ทุก push และ pull request
 
 ### ตรวจความปลอดภัยของ repository
 
