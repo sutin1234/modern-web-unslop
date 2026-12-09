@@ -5,10 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.7] - Pending
-
-> npm publication is staged and awaiting 2FA approval. The Git tag is created
-> after the package is live.
+## [1.0.8] - 2026-12-09
 
 ### Added
 
@@ -21,21 +18,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `SKILL.md`, `references/`, `templates/`, `assets/`, `README.md`,
   `CHANGELOG.md`, and `LICENSE`.
 - `README.md`: an npm installation path using
-  `npm install -D modern-web-unslop skills` and `npx skills sync` (marked
-  pending until publication), the package in the repository tree, and a package
-  link.
+  `npm install -D modern-web-unslop skills` and `npx skills sync`, the package in
+  the repository tree, and a package link.
 
 ### Changed
 
 - `scripts/publish.mjs`: uses `NPM_TOKEN` from the environment (overriding
   `~/.npmrc` through a temporary userconfig) so publishing works without an
   interactive 2FA prompt; `NPM_REGISTRY` overrides the target registry.
-- `README.md`: installation subsections renumbered and the pinning example
-  kept at `v1.0.6` until the npm package is live.
-- Fix release script when a step inherits stdio
-- Add release, changelog, README, and publish scripts
-- Mark npm publication as pending 2FA approval
-- Add npm package metadata and install path
+- `README.md`: npm install docs are live (pending notice and placeholder
+  warning removed), installation subsections renumbered, and version pins
+  updated to `1.0.8`.
+- First public npm release. `1.0.7` was staged by a 2FA publish attempt but
+  never published; the version was bumped to `1.0.8` to clear the staged
+  version conflict.
 
 ## [1.0.6] - 2026-12-09
 

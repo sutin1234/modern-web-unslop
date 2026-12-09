@@ -307,11 +307,6 @@ npx skills remove modern-web-unslop
 
 ### 5.2 ติดตั้งผ่าน npm
 
-> **สถานะ:** แพ็กเกจ `1.0.7` อยู่ระหว่าง staged publishing บน npm และยังไม่ live
-> (ต้อง approve ด้วย 2FA) — ระหว่างนี้ **อย่าเพิ่งรัน `npm install`** เพราะ registry
-> มีเพียง `0.0.0-stage` placeholder; ให้ใช้ `npx skills add` หรือ Git ด้านล่าง
-> คำสั่ง npm ในหัวข้อนี้จะใช้ได้หลัง approve แล้ว
-
 แพ็กเกจ [`modern-web-unslop`](https://www.npmjs.com/package/modern-web-unslop)
 บน npm บรรจุ `SKILL.md`, `references/`, `templates/` และ `assets/` ไว้ที่ root
 ของแพ็กเกจ
@@ -335,7 +330,7 @@ npx skills sync -a opencode --copy -y
 ปักหมุด version:
 
 ```bash
-npm install -D modern-web-unslop@1.0.7 skills
+npm install -D modern-web-unslop@1.0.8 skills
 ```
 
 ถ้าต้องการอ่านหรือคัดลอกไฟล์เอง ไฟล์ทั้งหมดอยู่ที่
@@ -857,17 +852,17 @@ npx skills install --frozen-lockfile
 
 ### ปักหมุดเวอร์ชัน
 
-repo มี tag `v1.0.7` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
+repo มี tag `v1.0.8` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
 ดูประวัติการเปลี่ยนแปลงได้ใน [CHANGELOG.md](CHANGELOG.md)
 
 ```bash
 # ติดตั้งด้วย npx
-npx skills add sutin1234/modern-web-unslop@v1.0.7 \
+npx skills add sutin1234/modern-web-unslop@v1.0.8 \
   --skill modern-web-unslop -a opencode -g -y
 
 # ติดตั้งด้วย Git
 git fetch --tags
-git checkout v1.0.7
+git checkout v1.0.8
 ```
 
 การ checkout tag จะทำให้อยู่สถานะ detached HEAD — กลับไปรับ update ด้วย
