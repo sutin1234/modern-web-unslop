@@ -17,9 +17,6 @@
   <a href="https://github.com/sutin1234/modern-web-unslop/actions/workflows/prompt-injection-scan.yml">
     <img src="https://github.com/sutin1234/modern-web-unslop/actions/workflows/prompt-injection-scan.yml/badge.svg" alt="Prompt injection scan">
   </a>
-  <a href="https://www.npmjs.com/package/modern-web-unslop">
-    <img src="https://img.shields.io/npm/v/modern-web-unslop.svg" alt="npm version">
-  </a>
 </p>
 
 <p align="center">Skill สำหรับ agent ที่ช่วยให้งานเว็บสมัยใหม่ <strong>ถูกต้อง เข้าใจง่าย เข้าถึงได้ และไม่ over-engineer</strong><br>
@@ -67,7 +64,6 @@ TypeScript, Bun, modern CSS และ browser platform APIs</p>
 | สิทธิ์เขียนโฟลเดอร์ | เขียนใน skills directory ของ user หรือโปรเจกต์ |
 | Node.js 22.20+ | เฉพาะเมื่อติดตั้งด้วย `npx skills add` |
 | Runtime ของ skill | ไม่มี build step หรือ runtime dependency; `package.json` ใช้สำหรับเผยแพร่บน npm |
-| npm | เฉพาะเมื่อติดตั้งผ่าน npm registry |
 
 ถ้า agent ไม่รองรับ skills โดยตรง ยังใช้ได้โดยอ้าง `SKILL.md` เป็น instructions
 ของโปรเจกต์ (ดู [ข้อ 5.7](#57-ใช้กับ-agent-ที่ไมรองรับ-skills))
@@ -80,13 +76,6 @@ TypeScript, Bun, modern CSS และ browser platform APIs</p>
 # วิธีที่แนะนำ: ต้องมี Node.js 22.20+
 npx skills add sutin1234/modern-web-unslop \
   --skill modern-web-unslop -a opencode -g -y
-```
-
-หรือติดตั้งผ่าน npm:
-
-```bash
-npm install -D modern-web-unslop skills
-npx skills sync -y
 ```
 
 หรือติดตั้งเองด้วย Git:
@@ -313,6 +302,11 @@ npx skills remove modern-web-unslop
 - ถ้า symlink ไม่ทำงานบนระบบของคุณ ให้ใช้ `--copy`
 
 ### 5.2 ติดตั้งผ่าน npm
+
+> **สถานะ:** แพ็กเกจ `1.0.7` อยู่ระหว่าง staged publishing บน npm และยังไม่ live
+> (ต้อง approve ด้วย 2FA) — ระหว่างนี้ **อย่าเพิ่งรัน `npm install`** เพราะ registry
+> มีเพียง `0.0.0-stage` placeholder; ให้ใช้ `npx skills add` หรือ Git ด้านล่าง
+> คำสั่ง npm ในหัวข้อนี้จะใช้ได้หลัง approve แล้ว
 
 แพ็กเกจ [`modern-web-unslop`](https://www.npmjs.com/package/modern-web-unslop)
 บน npm บรรจุ `SKILL.md`, `references/`, `templates/` และ `assets/` ไว้ที่ root
@@ -859,17 +853,17 @@ npx skills install --frozen-lockfile
 
 ### ปักหมุดเวอร์ชัน
 
-repo มี tag `v1.0.7` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
+repo มี tag `v1.0.6` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
 ดูประวัติการเปลี่ยนแปลงได้ใน [CHANGELOG.md](CHANGELOG.md)
 
 ```bash
 # ติดตั้งด้วย npx
-npx skills add sutin1234/modern-web-unslop@v1.0.7 \
+npx skills add sutin1234/modern-web-unslop@v1.0.6 \
   --skill modern-web-unslop -a opencode -g -y
 
 # ติดตั้งด้วย Git
 git fetch --tags
-git checkout v1.0.7
+git checkout v1.0.6
 ```
 
 การ checkout tag จะทำให้อยู่สถานะ detached HEAD — กลับไปรับ update ด้วย
@@ -1048,7 +1042,7 @@ node scripts/scan-prompt-injection.mjs
 ## 16. Links
 
 - Repository: https://github.com/sutin1234/modern-web-unslop
-- npm package: https://www.npmjs.com/package/modern-web-unslop
+- npm package (staged, awaiting 2FA approval): https://www.npmjs.com/package/modern-web-unslop
 - Skill entry point: [SKILL.md](SKILL.md)
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Project discovery: [references/project-discovery.md](references/project-discovery.md)
