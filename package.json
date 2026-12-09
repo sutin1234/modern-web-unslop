@@ -1,0 +1,43 @@
+{
+  "name": "modern-web-unslop",
+  "version": "1.0.7",
+  "description": "Agent skill for modern web work: correct, accessible, maintainable, and not over-engineered.",
+  "keywords": [
+    "agent-skill",
+    "skill",
+    "web",
+    "frontend",
+    "svelte",
+    "sveltekit",
+    "react",
+    "nextjs",
+    "vue",
+    "angular",
+    "typescript",
+    "accessibility",
+    "performance",
+    "code-review"
+  ],
+  "homepage": "https://github.com/sutin1234/modern-web-unslop#readme",
+  "bugs": {
+    "url": "https://github.com/sutin1234/modern-web-unslop/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sutin1234/modern-web-unslop.git"
+  },
+  "license": "MIT",
+  "author": "Sutin (https://github.com/sutin1234)",
+  "files": [
+    "SKILL.md",
+    "references/",
+    "templates/",
+    "assets/",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

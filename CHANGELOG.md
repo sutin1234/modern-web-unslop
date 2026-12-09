@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-09
+
+### Added
+
+- `package.json`, publishing the skill on npm as `modern-web-unslop` with
+  `SKILL.md`, `references/`, `templates/`, `assets/`, `README.md`,
+  `CHANGELOG.md`, and `LICENSE`.
+- `README.md`: npm version badge, an npm installation path using
+  `npm install -D modern-web-unslop skills` and `npx skills sync`, the package
+  in the repository tree, and a package link.
+
+### Changed
+
+- `README.md`: installation subsections renumbered and the pinning example
+  updated to `v1.0.7`.
+
 ## [1.0.6] - 2026-12-09
 
 ### Added
@@ -126,7 +142,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README with installation paths for OpenCode, Claude Code, project scope,
   `npx skills add`, manual copy, and agents without skill support.
 
-[Unreleased]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.6...HEAD
+[Unreleased]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.7...HEAD
+[1.0.7]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.6...v1.0.7
 [1.0.6]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.5...v1.0.6
 [1.0.5]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.3...v1.0.4

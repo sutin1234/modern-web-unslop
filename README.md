@@ -17,6 +17,9 @@
   <a href="https://github.com/sutin1234/modern-web-unslop/actions/workflows/prompt-injection-scan.yml">
     <img src="https://github.com/sutin1234/modern-web-unslop/actions/workflows/prompt-injection-scan.yml/badge.svg" alt="Prompt injection scan">
   </a>
+  <a href="https://www.npmjs.com/package/modern-web-unslop">
+    <img src="https://img.shields.io/npm/v/modern-web-unslop.svg" alt="npm version">
+  </a>
 </p>
 
 <p align="center">Skill สำหรับ agent ที่ช่วยให้งานเว็บสมัยใหม่ <strong>ถูกต้อง เข้าใจง่าย เข้าถึงได้ และไม่ over-engineer</strong><br>
@@ -63,10 +66,11 @@ TypeScript, Bun, modern CSS และ browser platform APIs</p>
 | Agent ที่รองรับ skills | เช่น OpenCode, Claude Code หรือ harness ที่อ่าน `SKILL.md` |
 | สิทธิ์เขียนโฟลเดอร์ | เขียนใน skills directory ของ user หรือโปรเจกต์ |
 | Node.js 22.20+ | เฉพาะเมื่อติดตั้งด้วย `npx skills add` |
-| Runtime ของ skill | ไม่มี `package.json`, build step, หรือ dependency |
+| Runtime ของ skill | ไม่มี build step หรือ runtime dependency; `package.json` ใช้สำหรับเผยแพร่บน npm |
+| npm | เฉพาะเมื่อติดตั้งผ่าน npm registry |
 
 ถ้า agent ไม่รองรับ skills โดยตรง ยังใช้ได้โดยอ้าง `SKILL.md` เป็น instructions
-ของโปรเจกต์ (ดู [ข้อ 5.6](#56-ใช้กับ-agent-ที่ไมรองรับ-skills))
+ของโปรเจกต์ (ดู [ข้อ 5.7](#57-ใช้กับ-agent-ที่ไมรองรับ-skills))
 
 ---
 
@@ -76,6 +80,13 @@ TypeScript, Bun, modern CSS และ browser platform APIs</p>
 # วิธีที่แนะนำ: ต้องมี Node.js 22.20+
 npx skills add sutin1234/modern-web-unslop \
   --skill modern-web-unslop -a opencode -g -y
+```
+
+หรือติดตั้งผ่าน npm:
+
+```bash
+npm install -D modern-web-unslop skills
+npx skills sync -y
 ```
 
 หรือติดตั้งเองด้วย Git:
@@ -108,6 +119,7 @@ git clone https://github.com/sutin1234/modern-web-unslop.git \
 ```text
 modern-web-unslop/
 ├── SKILL.md                    # แกนหลัก: หลักการ, workflow 5 ขั้น, กฎคุณภาพ
+├── package.json                # metadata สำหรับเผยแพร่บน npm
 ├── references/                 # เอกสารเชิงลึก 25 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
 ├── templates/
 │   ├── audit-report.md         # รูปแบบรายงาน audit + scorecard
@@ -300,7 +312,38 @@ npx skills remove modern-web-unslop
 - ปิด telemetry ได้ด้วย `DISABLE_TELEMETRY=1` หรือ `DO_NOT_TRACK=1`
 - ถ้า symlink ไม่ทำงานบนระบบของคุณ ให้ใช้ `--copy`
 
-### 5.2 OpenCode — ระดับ user
+### 5.2 ติดตั้งผ่าน npm
+
+แพ็กเกจ [`modern-web-unslop`](https://www.npmjs.com/package/modern-web-unslop)
+บน npm บรรจุ `SKILL.md`, `references/`, `templates/` และ `assets/` ไว้ที่ root
+ของแพ็กเกจ
+
+```bash
+npm install -D modern-web-unslop skills
+npx skills sync -y
+```
+
+`skills sync` จะค้นหา `SKILL.md` ที่ root ของ dependency แล้ว link เข้า
+`.agents/skills/modern-web-unslop` และ agent directory ที่เลือก ทำให้ skill
+อัปเดตตาม version ของ dependency
+
+ระบุ agent และใช้ copy แทน symlink:
+
+```bash
+npx skills sync -a opencode -y
+npx skills sync -a opencode --copy -y
+```
+
+ปักหมุด version:
+
+```bash
+npm install -D modern-web-unslop@1.0.7 skills
+```
+
+ถ้าต้องการอ่านหรือคัดลอกไฟล์เอง ไฟล์ทั้งหมดอยู่ที่
+`node_modules/modern-web-unslop/`
+
+### 5.3 OpenCode — ระดับ user
 
 ติดตั้งครั้งเดียว ใช้ได้ทุกโปรเจกต์:
 
@@ -321,7 +364,7 @@ git clone https://github.com/sutin1234/modern-web-unslop.git \
 > ถ้าเคยติดตั้งแล้วและต้องการอัปเดต ให้ใช้ `git pull --ff-only`
 > (ดู [ข้อ 13](#13-อัปเดตและถอนการติดตั้ง))
 
-### 5.3 Claude Code — ระดับ user
+### 5.4 Claude Code — ระดับ user
 
 ```bash
 mkdir -p ~/.claude/skills
@@ -329,7 +372,7 @@ git clone https://github.com/sutin1234/modern-web-unslop.git \
   ~/.claude/skills/modern-web-unslop
 ```
 
-### 5.4 ระดับโปรเจกต์ (Claude Code)
+### 5.5 ระดับโปรเจกต์ (Claude Code)
 
 ใช้เมื่ออยากให้ทีมเดียวกันได้ skill นี้ไปด้วย:
 
@@ -345,7 +388,7 @@ rm -rf .claude/skills/modern-web-unslop/.git
   ให้คัดลอกไฟล์ หรือใช้ git submodule ตามนโยบายของทีม
 - ตรวจ paths ของ harness ที่ใช้ก่อนติดตั้ง เพราะแต่ละเครื่องมือวาง skills ต่างกัน
 
-### 5.5 ติดตั้งแบบไม่ใช้ Git
+### 5.6 ติดตั้งแบบไม่ใช้ Git
 
 ```bash
 # ดาวน์โหลด source archive จาก GitHub แล้วแตกไฟล์
@@ -363,7 +406,7 @@ scp -r user@host:/path/modern-web-unslop \
   ~/.config/opencode/skills/modern-web-unslop
 ```
 
-### 5.6 ใช้กับ agent ที่ไม่รองรับ skills
+### 5.7 ใช้กับ agent ที่ไม่รองรับ skills
 
 ถ้า agent อ่านแค่ instructions ของโปรเจกต์:
 
@@ -377,7 +420,7 @@ scp -r user@host:/path/modern-web-unslop \
 
 3. ระบุให้ชัดว่าให้ยึด workflow 5 ขั้นและกฎ "ห้ามอ้างผลการทดสอบที่ไม่ได้รัน"
 
-### 5.7 ใช้เป็น project instruction ชั่วคราว
+### 5.8 ใช้เป็น project instruction ชั่วคราว
 
 ถ้าไม่อยากติดตั้งถาวร ให้วางเนื้อหา `SKILL.md` ไว้บนสุดของ prompt
 หรือแนบไฟล์ให้ agent ในเซสชันนั้น แล้วระบุให้อ่าน reference ตามงาน
@@ -816,17 +859,17 @@ npx skills install --frozen-lockfile
 
 ### ปักหมุดเวอร์ชัน
 
-repo มี tag `v1.0.6` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
+repo มี tag `v1.0.7` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
 ดูประวัติการเปลี่ยนแปลงได้ใน [CHANGELOG.md](CHANGELOG.md)
 
 ```bash
 # ติดตั้งด้วย npx
-npx skills add sutin1234/modern-web-unslop@v1.0.6 \
+npx skills add sutin1234/modern-web-unslop@v1.0.7 \
   --skill modern-web-unslop -a opencode -g -y
 
 # ติดตั้งด้วย Git
 git fetch --tags
-git checkout v1.0.6
+git checkout v1.0.7
 ```
 
 การ checkout tag จะทำให้อยู่สถานะ detached HEAD — กลับไปรับ update ด้วย
@@ -892,7 +935,7 @@ rm -rf ~/.claude/skills/modern-web-unslop
 | npx ค้างที่ prompt | รันใน CI หรือ terminal ที่ไม่ interactive | ใส่ `--skill`, `-a`, `-y` |
 | CI `Validate skill` ไม่ผ่าน | frontmatter, link, หรือจำนวนไฟล์ไม่ตรงกับ README | รัน `node scripts/check-skill.mjs` แล้วแก้ตาม error |
 | Agent ตอบไม่ตรง workflow | ไม่ได้ระบุขอบเขต/acceptance | ใช้สูตร prompt ใน [ข้อ 7](#7-การเรียกใช้) |
-| ใช้กับ agent ที่ไม่รองรับ skills | ไม่มีกลไกโหลด `SKILL.md` | ทำตาม [ข้อ 5.6](#56-ใช้กับ-agent-ที่ไมรองรับ-skills) |
+| ใช้กับ agent ที่ไม่รองรับ skills | ไม่มีกลไกโหลด `SKILL.md` | ทำตาม [ข้อ 5.7](#57-ใช้กับ-agent-ที่ไมรองรับ-skills) |
 
 ---
 
@@ -904,6 +947,7 @@ rm -rf ~/.claude/skills/modern-web-unslop
 ├── README.md
 ├── CHANGELOG.md
 ├── LICENSE
+├── package.json
 ├── .gitignore
 ├── .github/
 │   └── workflows/
@@ -1004,6 +1048,7 @@ node scripts/scan-prompt-injection.mjs
 ## 16. Links
 
 - Repository: https://github.com/sutin1234/modern-web-unslop
+- npm package: https://www.npmjs.com/package/modern-web-unslop
 - Skill entry point: [SKILL.md](SKILL.md)
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Project discovery: [references/project-discovery.md](references/project-discovery.md)
