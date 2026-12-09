@@ -29,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `README.md`: installation subsections renumbered and the pinning example
   kept at `v1.0.6` until the npm package is live.
+- Fix release script when a step inherits stdio
+- Add release, changelog, README, and publish scripts
+- Mark npm publication as pending 2FA approval
+- Add npm package metadata and install path
 
 ## [1.0.6] - 2026-12-09
 
