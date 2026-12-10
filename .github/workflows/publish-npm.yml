@@ -55,6 +55,15 @@ jobs:
         if: steps.registry.outputs.publish == 'true'
         run: npm test
 
+      - name: Diagnose token sources
+        if: steps.registry.outputs.publish == 'true'
+        env:
+          FROM_SECRET: ${{ secrets.NPM_TOKEN }}
+          FROM_VAR: ${{ vars.NPM_TOKEN }}
+        run: |
+          echo "secrets.NPM_TOKEN length: ${#FROM_SECRET}"
+          echo "vars.NPM_TOKEN length: ${#FROM_VAR}"
+
       - name: Require an npm token
         if: steps.registry.outputs.publish == 'true'
         env:
