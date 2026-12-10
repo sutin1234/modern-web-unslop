@@ -9,15 +9,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `.github/workflows/publish-npm.yml`: the publish job now declares
+- `.github/workflows/publish-npm.yml`: the publish job declares
   `environment: NPM_TOKEN`, so GitHub exposes the environment secret and
   `Require an npm token` no longer fails on push to `main`.
+- `.github/workflows/publish-npm.yml`: a failed `npm publish` no longer reports
+  success. The registry fallback ended with an `echo`, which masked the exit
+  code of the previous check.
+- `.github/workflows/publish-npm.yml`: the job rejects an `NPM_TOKEN` stored as
+  a variable and explains how to move it to environment or repository secrets.
+
+### Added
+
+- `.github/workflows/publish-npm.yml`: when `npm publish` fails, the npm error
+  lines are surfaced as workflow annotations, so the cause is visible without
+  downloading the run log.
 
 ### Changed
 
-- `README.md`: documents the environment-based `NPM_TOKEN` setup and what
-  happens when the token is missing.
+- `README.md`: documents the environment-based `NPM_TOKEN` setup, that it must
+  be a secret rather than a variable, and what happens when it is missing.
 - `README.md`: install pins point at `1.0.11`.
+- `modern-web-unslop@1.0.11` was published to npm by GitHub Actions on push to
+  `main`.
 
 ## [1.0.10] - 2026-12-10
 
