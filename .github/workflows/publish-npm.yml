@@ -61,8 +61,8 @@ jobs:
           FROM_SECRET: ${{ secrets.NPM_TOKEN }}
           FROM_VAR: ${{ vars.NPM_TOKEN }}
         run: |
-          echo "secrets.NPM_TOKEN length: ${#FROM_SECRET}"
-          echo "vars.NPM_TOKEN length: ${#FROM_VAR}"
+          echo "::notice::secrets.NPM_TOKEN length=${#FROM_SECRET}"
+          echo "::notice::vars.NPM_TOKEN length=${#FROM_VAR}"
 
       - name: Require an npm token
         if: steps.registry.outputs.publish == 'true'
