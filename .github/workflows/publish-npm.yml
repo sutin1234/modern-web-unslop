@@ -76,26 +76,41 @@ jobs:
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          if npm run publish:npm -- --allow-untagged; then
+          set -o pipefail
+          log=$(mktemp)
+
+          if npm run publish:npm -- --allow-untagged 2>&1 | tee "$log"; then
             exit 0
           fi
-          # A previous run (or a cached registry read) may have published this
-          # exact version already. The write endpoint is authoritative, so use
-          # it before reporting a failure.
-          node - <<'NODE'
-          const pkg = require("./package.json");
-          fetch(`https://registry.npmjs.org/${encodeURIComponent(pkg.name)}?write=true`, {
-            headers: { authorization: `Bearer ${process.env.NPM_TOKEN}` },
-          })
-            .then((response) => (response.ok ? response.json() : { versions: {} }))
-            .then((doc) => {
-              const published = Object.hasOwn(doc.versions ?? {}, pkg.version);
-              console.log(`${pkg.name}@${pkg.version} published=${published}`);
-              process.exit(published ? 0 : 1);
+
+          # A previous run may have published this exact version before the
+          # registry cache caught up. The write endpoint is authoritative, so
+          # confirm there before reporting a failure.
+          if node -e '
+            const pkg = require("./package.json");
+            fetch(`https://registry.npmjs.org/${encodeURIComponent(pkg.name)}?write=true`, {
+              headers: { authorization: `Bearer ${process.env.NPM_TOKEN}` },
             })
-            .catch((error) => {
-              console.error(error.message);
-              process.exit(1);
-            });
-          NODE
-          echo "::notice::Version is already on npm; treating publish as successful."
+              .then((response) => (response.ok ? response.json() : { versions: {} }))
+              .then((doc) => {
+                const published = Object.hasOwn(doc.versions ?? {}, pkg.version);
+                console.error(`${pkg.name}@${pkg.version} published=${published}`);
+                process.exit(published ? 0 : 1);
+              })
+              .catch(() => process.exit(1));
+          '; then
+            echo "::notice::Version is already on npm; treating publish as successful."
+            exit 0
+          fi
+
+          # Surface the npm error without downloading logs. Never print the
+          # token; npm does not include it in these lines.
+          summary=$(grep -E "npm (error|ERR!)" "$log" | tail -n 6)
+          if [ -z "$summary" ]; then
+            summary=$(tail -n 6 "$log")
+          fi
+          echo "::error::npm publish failed."
+          while IFS= read -r line; do
+            echo "::error::${line}"
+          done <<< "$summary"
+          exit 1
