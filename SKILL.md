@@ -6,8 +6,9 @@ description: >
   avoidable performance costs, and low-value tests. Use when planning,
   implementing, reviewing, refactoring, auditing, verifying, or optimizing web
   projects, especially forms, accessibility, UI verification, search metadata,
-  and localization in projects using Svelte 5, SvelteKit, React, Next.js, Vue,
-  Angular, AnalogJS, TypeScript, Bun, modern CSS, and browser platform APIs.
+  and localization in projects using Svelte 5, SvelteKit, React, Next.js,
+  SolidJS, Vue, Angular, AnalogJS, TypeScript, Bun, modern CSS, and browser
+  platform APIs.
 ---
 
 # Modern Web Unslop
@@ -201,6 +202,25 @@ See [references/react.md](references/react.md).
   image, font, and script optimizations.
 
 See [references/nextjs.md](references/nextjs.md).
+
+### SolidJS
+- Confirm the installed `solid-js`, router, and SolidStart versions before
+  choosing APIs.
+- Remember that components run once; reactivity comes from signal reads and
+  effects, not from re-rendering the component function.
+- Do not destructure props; props are reactive getters. Pass accessors where a
+  child must stay reactive.
+- Keep derived values as functions or `createMemo`; do not mirror them into
+  signals with effects.
+- Use effects only to synchronize with external systems, and return cleanup for
+  listeners and async resources.
+- Use `For`, `Index`, `Show`, and `Switch` for control flow, and key lists by
+  identity.
+- Update stores through setters, and create app state per provider or request
+  rather than at module scope.
+- Keep server functions authorized, validated, and free of secrets.
+
+See [references/solidjs.md](references/solidjs.md).
 
 ### Vue
 - Confirm the installed version and whether the project uses the Composition

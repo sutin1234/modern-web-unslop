@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">Skill สำหรับ agent ที่ช่วยให้งานเว็บสมัยใหม่ <strong>ถูกต้อง เข้าใจง่าย เข้าถึงได้ และไม่ over-engineer</strong><br>
-โดยเฉพาะโปรเจกต์ที่ใช้ Svelte 5, SvelteKit, React, Next.js, Vue, Angular, AnalogJS,<br>
+โดยเฉพาะโปรเจกต์ที่ใช้ Svelte 5, SvelteKit, React, Next.js, SolidJS, Vue, Angular, AnalogJS,<br>
 TypeScript, Bun, modern CSS และ browser platform APIs</p>
 
 <p align="center">แนวคิดหลัก: จำนวนโค้ดที่มากขึ้น, abstraction ที่มากขึ้น, dependency ที่มากขึ้น<br>
@@ -109,7 +109,7 @@ git clone https://github.com/sutin1234/modern-web-unslop.git \
 modern-web-unslop/
 ├── SKILL.md                    # แกนหลัก: หลักการ, workflow 5 ขั้น, กฎคุณภาพ
 ├── package.json                # metadata สำหรับเผยแพร่บน npm
-├── references/                 # เอกสารเชิงลึก 25 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
+├── references/                 # เอกสารเชิงลึก 26 หัวข้อ (โหลดเฉพาะที่เกี่ยว)
 ├── templates/
 │   ├── audit-report.md         # รูปแบบรายงาน audit + scorecard
 │   ├── completion-report.md    # รูปแบบสรุปงานเมื่อเสร็จ
@@ -143,7 +143,7 @@ modern-web-unslop/
 - **Audit mode** — ตรวจและรายงานก่อนแก้
 - **Completion report** — สรุปสิ่งที่เปลี่ยน, check ที่รันจริง, ข้อจำกัด
 
-### References (25 ไฟล์)
+### References (26 ไฟล์)
 
 | หมวด | ไฟล์ | ใช้เมื่อไหร่ |
 |---|---|---|
@@ -159,6 +159,7 @@ modern-web-unslop/
 | Svelte | [sveltekit.md](references/sveltekit.md) | routing, data loading, form actions, SSR |
 | React | [react.md](references/react.md) | hooks, state, effects, memoization, server/client boundary |
 | React | [nextjs.md](references/nextjs.md) | App Router, caching, Server Actions, images/fonts |
+| Solid | [solidjs.md](references/solidjs.md) | signals, memos, effects, stores, control flow, SSR/SolidStart |
 | Vue | [vue.md](references/vue.md) | Composition API, reactivity, composables, SSR |
 | Angular | [angular.md](references/angular.md) | signals, standalone, templates, SSR/hydration |
 | Angular | [analogjs.md](references/analogjs.md) | file-based routing, `.server.ts`, SSR/SSG, API routes |
@@ -428,7 +429,7 @@ scp -r user@host:/path/modern-web-unslop \
 ```bash
 ls -la ~/.config/opencode/skills/modern-web-unslop/SKILL.md
 find ~/.config/opencode/skills/modern-web-unslop/references -name '*.md' | wc -l
-# ต้องได้ 25
+# ต้องได้ 26
 find ~/.config/opencode/skills/modern-web-unslop/templates -type f | wc -l
 # ต้องได้ 5 (4 Markdown + 1 Playwright scaffold)
 
@@ -629,6 +630,11 @@ verify หน้า login ด้วย Playwright ตาม modern-web-unslop
 ```
 
 ```text
+[SolidJS] ตรวจว่ามี signal ที่ควรเป็น derived function หรือ createMemo แทน
+และมี effect ที่ใช้ copy state อยู่หรือไม่ — เอา effect ที่ไม่จำเป็นออก
+```
+
+```text
 [Angular] ย้าย state ของหน้านี้ไปใช้ signals
 ใช้ computed สำหรับ derived state, effect เฉพาะ sync ภายนอก
 รักษา behavior เดิมและรัน test
@@ -815,6 +821,7 @@ assert user-visible outcome, ดัก `console.error` และ `requestfailed`
 | Svelte 5 / SvelteKit | `svelte5.md`, `sveltekit.md` |
 | React | `react.md` |
 | Next.js | `nextjs.md` |
+| Solid / SolidStart | `solidjs.md` |
 | Vue | `vue.md` |
 | Angular | `angular.md` |
 | AnalogJS | `analogjs.md` |
@@ -969,6 +976,7 @@ rm -rf ~/.claude/skills/modern-web-unslop
 │   ├── react.md
 │   ├── security-audit.md
 │   ├── seo-metadata.md
+│   ├── solidjs.md
 │   ├── svelte5.md
 │   ├── sveltekit.md
 │   ├── testing.md
