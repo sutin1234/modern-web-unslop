@@ -5,6 +5,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.10] - 2026-12-10
+
+### Added
+
+- `references/solidjs.md`: signals, memos, effects, props, control flow,
+  stores, context, SolidStart SSR, performance, and a review checklist.
+- `SKILL.md`: a SolidJS quality section and description triggers.
+- `README.md`: SolidJS reference row, compatibility row, and use case.
+- `.github/workflows/publish-npm.yml`: publishes to npm on push to `main` or
+  manual dispatch, skips versions already on npm, and verifies the write
+  endpoint before treating a failed publish as an error.
+- `test/package.test.mjs`: checks the publish artifact, required files, and
+  version references in the README and changelog.
+
+### Changed
+
+- `package.json`: `npm run lint`, `npm test`, and `prepublishOnly` now gate
+  publishing on lint and tests.
+- `README.md`: reference count is 26 and install pins point at `1.0.10`.
+
 ## [1.0.9] - 2026-12-10
 
 ### Added
@@ -170,6 +190,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README with installation paths for OpenCode, Claude Code, project scope,
   `npx skills add`, manual copy, and agents without skill support.
 
+[1.0.10]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.9...v1.0.10
 [1.0.9]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.7...v1.0.8
 [1.0.7]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.6...v1.0.7

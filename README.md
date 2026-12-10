@@ -331,7 +331,7 @@ npx skills sync -a opencode --copy -y
 ปักหมุด version:
 
 ```bash
-npm install -D modern-web-unslop@1.0.9 skills
+npm install -D modern-web-unslop@1.0.10 skills
 ```
 
 ถ้าต้องการอ่านหรือคัดลอกไฟล์เอง ไฟล์ทั้งหมดอยู่ที่
@@ -859,17 +859,17 @@ npx skills install --frozen-lockfile
 
 ### ปักหมุดเวอร์ชัน
 
-repo มี tag `v1.0.9` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
+repo มี tag `v1.0.10` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
 ดูประวัติการเปลี่ยนแปลงได้ใน [CHANGELOG.md](CHANGELOG.md)
 
 ```bash
 # ติดตั้งด้วย npx
-npx skills add sutin1234/modern-web-unslop@v1.0.9 \
+npx skills add sutin1234/modern-web-unslop@v1.0.10 \
   --skill modern-web-unslop -a opencode -g -y
 
 # ติดตั้งด้วย Git
 git fetch --tags
-git checkout v1.0.9
+git checkout v1.0.10
 ```
 
 การ checkout tag จะทำให้อยู่สถานะ detached HEAD — กลับไปรับ update ด้วย
