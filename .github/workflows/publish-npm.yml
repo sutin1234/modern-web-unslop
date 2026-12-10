@@ -1,0 +1,84 @@
+name: Publish to npm
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two publishes at the same time. Queue them instead of cancelling,
+# so a release that already started is not interrupted mid-upload.
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Check whether this version is already published
+        id: registry
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if npm view "${name}@${version}" version --prefer-online >/dev/null 2>&1; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::${name}@${version} is already on npm; skipping publish."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::${name}@${version} is not on npm yet; publishing."
+          fi
+
+      - name: Require an npm token
+        if: steps.registry.outputs.publish == 'true'
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "${NPM_TOKEN}" ]; then
+            echo "::error::NPM_TOKEN is missing. Add a granular npm token with publish rights and 2FA bypass under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Publish to npm
+        if: steps.registry.outputs.publish == 'true'
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if npm run publish:npm -- --allow-untagged; then
+            exit 0
+          fi
+          # A previous run (or a cached registry read) may have published this
+          # exact version already. The write endpoint is authoritative, so use
+          # it before reporting a failure.
+          node - <<'NODE'
+          const pkg = require("./package.json");
+          fetch(`https://registry.npmjs.org/${encodeURIComponent(pkg.name)}?write=true`, {
+            headers: { authorization: `Bearer ${process.env.NPM_TOKEN}` },
+          })
+            .then((response) => (response.ok ? response.json() : { versions: {} }))
+            .then((doc) => {
+              const published = Object.hasOwn(doc.versions ?? {}, pkg.version);
+              console.log(`${pkg.name}@${pkg.version} published=${published}`);
+              process.exit(published ? 0 : 1);
+            })
+            .catch((error) => {
+              console.error(error.message);
+              process.exit(1);
+            });
+          NODE
+          echo "::notice::Version is already on npm; treating publish as successful."

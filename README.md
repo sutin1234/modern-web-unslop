@@ -945,6 +945,7 @@ rm -rf ~/.claude/skills/modern-web-unslop
 ├── .github/
 │   └── workflows/
 │       ├── prompt-injection-scan.yml
+│       ├── publish-npm.yml
 │       ├── security-scan.yml
 │       └── validate-skill.yml
 ├── assets/
@@ -1009,6 +1010,23 @@ rm -rf ~/.claude/skills/modern-web-unslop
 เมื่อต้อง sync เอกสารหรือตรวจก่อน commit และ `npm run check` จะถูกรันใน CI
 ทุก push และ pull request
 
+### Publish ไป npm อัตโนมัติ
+
+[`publish-npm.yml`](.github/workflows/publish-npm.yml) รันเมื่อ push ไป `main`
+(รวมถึง merge) หรือสั่งมือจาก Actions:
+
+- อ่าน version จาก `package.json` แล้วเทียบกับ npm ถ้า publish ไปแล้วจะข้าม
+  ทำให้ push ปกติไม่ล้มและ publish ซ้ำไม่ได้
+- ถ้ายังไม่มี version นี้ จะรัน `npm run publish:npm -- --allow-untagged`
+  พร้อม token จาก secret
+- ต้องตั้ง secret ชื่อ `NPM_TOKEN` ที่ Settings → Secrets and variables → Actions
+  เป็น granular token ของแพ็กเกจ `modern-web-unslop` สิทธิ์ **Read and write**
+  และเปิด **Bypass 2FA** สำหรับ CI
+- `--allow-untagged` ทำให้ publish ได้แม้ยังไม่ push tag; ถ้าต้องการผูกกับ
+  release tag ให้รัน `npm run release` (สร้าง tag ให้) แล้ว push tag ไปด้วย
+
+ลำดับที่แนะนำ: bump version → merge ไป `main` → workflow publish ให้เอง
+
 ### ตรวจความปลอดภัยของ repository
 
 [`.github/workflows/security-scan.yml`](.github/workflows/security-scan.yml)
@@ -1059,6 +1077,7 @@ node scripts/scan-prompt-injection.mjs
 
 - Repository: https://github.com/sutin1234/modern-web-unslop
 - npm package: https://www.npmjs.com/package/modern-web-unslop
+- Publish workflow: [.github/workflows/publish-npm.yml](.github/workflows/publish-npm.yml)
 - Skill entry point: [SKILL.md](SKILL.md)
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Project discovery: [references/project-discovery.md](references/project-discovery.md)
