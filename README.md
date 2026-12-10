@@ -330,7 +330,7 @@ npx skills sync -a opencode --copy -y
 ปักหมุด version:
 
 ```bash
-npm install -D modern-web-unslop@1.0.8 skills
+npm install -D modern-web-unslop@1.0.9 skills
 ```
 
 ถ้าต้องการอ่านหรือคัดลอกไฟล์เอง ไฟล์ทั้งหมดอยู่ที่
@@ -852,17 +852,17 @@ npx skills install --frozen-lockfile
 
 ### ปักหมุดเวอร์ชัน
 
-repo มี tag `v1.0.8` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
+repo มี tag `v1.0.9` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
 ดูประวัติการเปลี่ยนแปลงได้ใน [CHANGELOG.md](CHANGELOG.md)
 
 ```bash
 # ติดตั้งด้วย npx
-npx skills add sutin1234/modern-web-unslop@v1.0.8 \
+npx skills add sutin1234/modern-web-unslop@v1.0.9 \
   --skill modern-web-unslop -a opencode -g -y
 
 # ติดตั้งด้วย Git
 git fetch --tags
-git checkout v1.0.8
+git checkout v1.0.9
 ```
 
 การ checkout tag จะทำให้อยู่สถานะ detached HEAD — กลับไปรับ update ด้วย
@@ -1001,7 +1001,7 @@ rm -rf ~/.claude/skills/modern-web-unslop
 |---|---|
 | `npm run check` | ตรวจ frontmatter, links, counts, และ reference/template ที่ยังไม่ถูกอ้างใน README |
 | `npm run readme` | sync จำนวน reference/template และ version pin ใน README จาก tag ล่าสุดและ `package.json` |
-| `npm run changelog -- 1.0.8` | สร้างหรือเติม section changelog จาก commits ตั้งแต่ tag ล่าสุด (เพิ่ม `--dry-run` เพื่อดูผลก่อน) |
+| `npm run changelog -- 1.0.9` | สร้างหรือเติม section changelog จาก commits ตั้งแต่ tag ล่าสุด (เพิ่ม `--dry-run` เพื่อดูผลก่อน) |
 | `npm run release -- patch` | bump version → อัปเดต changelog/README → commit → สร้าง tag → push (`major`, `minor`, `patch`, หรือ version ตรง ๆ; เพิ่ม `--dry-run` ได้) |
 | `npm run publish:npm` | preflight (changelog, tag, check-skill, npm auth) แล้ว `npm publish --access public` (`--dry-run`, `--otp <code>` ได้; ถ้าตั้ง `NPM_TOKEN` ใน env จะใช้ token นั้นแทน `~/.npmrc`) |
 
@@ -1058,7 +1058,7 @@ node scripts/scan-prompt-injection.mjs
 ## 16. Links
 
 - Repository: https://github.com/sutin1234/modern-web-unslop
-- npm package (staged, awaiting 2FA approval): https://www.npmjs.com/package/modern-web-unslop
+- npm package: https://www.npmjs.com/package/modern-web-unslop
 - Skill entry point: [SKILL.md](SKILL.md)
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Project discovery: [references/project-discovery.md](references/project-discovery.md)
