@@ -986,12 +986,14 @@ rm -rf ~/.claude/skills/modern-web-unslop
 │   ├── publish.mjs
 │   ├── scan-danger.mjs
 │   └── scan-prompt-injection.mjs
-└── templates/
-    ├── audit-report.md
-    ├── completion-report.md
-    ├── review-report.md
-    ├── verify-report.md
-    └── verify.spec.ts
+├── templates/
+│   ├── audit-report.md
+│   ├── completion-report.md
+│   ├── review-report.md
+│   ├── verify-report.md
+│   └── verify.spec.ts
+└── test/
+    └── package.test.mjs
 ```
 
 ### Development scripts
@@ -1001,6 +1003,8 @@ rm -rf ~/.claude/skills/modern-web-unslop
 | คำสั่ง | ทำอะไร |
 |---|---|
 | `npm run check` | ตรวจ frontmatter, links, counts, และ reference/template ที่ยังไม่ถูกอ้างใน README |
+| `npm run lint` | รัน `check` แล้วตามด้วยสแกน dangerous content และ prompt injection |
+| `npm test` | รัน Node test runner ตรวจ tarball ที่จะ publish ว่ามีไฟล์ครบ, ไม่มี tooling หลุด, และ version ใน README/CHANGELOG ตรงกัน |
 | `npm run readme` | sync จำนวน reference/template และ version pin ใน README จาก tag ล่าสุดและ `package.json` |
 | `npm run changelog -- 1.0.9` | สร้างหรือเติม section changelog จาก commits ตั้งแต่ tag ล่าสุด (เพิ่ม `--dry-run` เพื่อดูผลก่อน) |
 | `npm run release -- patch` | bump version → อัปเดต changelog/README → commit → สร้าง tag → push (`major`, `minor`, `patch`, หรือ version ตรง ๆ; เพิ่ม `--dry-run` ได้) |
@@ -1008,7 +1012,8 @@ rm -rf ~/.claude/skills/modern-web-unslop
 
 ปกติใช้แค่ `npm run release` แล้วตามด้วย `npm run publish:npm` — script ที่เหลือมีไว้
 เมื่อต้อง sync เอกสารหรือตรวจก่อน commit และ `npm run check` จะถูกรันใน CI
-ทุก push และ pull request
+ทุก push และ pull request ส่วน `prepublishOnly` บังคับรัน `npm run lint` และ
+`npm test` ก่อน `npm publish` ทุกครั้ง
 
 ### Publish ไป npm อัตโนมัติ
 
@@ -1017,7 +1022,9 @@ rm -rf ~/.claude/skills/modern-web-unslop
 
 - อ่าน version จาก `package.json` แล้วเทียบกับ npm ถ้า publish ไปแล้วจะข้าม
   ทำให้ push ปกติไม่ล้มและ publish ซ้ำไม่ได้
-- ถ้ายังไม่มี version นี้ จะรัน `npm run publish:npm -- --allow-untagged`
+- ถ้ายังไม่มี version นี้ จะรัน `npm run lint` และ `npm test` ก่อน
+  ถ้าไม่ผ่านจะหยุดทันทีและไม่ publish
+- หลัง lint/test ผ่าน จะรัน `npm run publish:npm -- --allow-untagged`
   พร้อม token จาก secret
 - ต้องตั้ง secret ชื่อ `NPM_TOKEN` ที่ Settings → Secrets and variables → Actions
   เป็น granular token ของแพ็กเกจ `modern-web-unslop` สิทธิ์ **Read and write**
