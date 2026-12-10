@@ -331,7 +331,7 @@ npx skills sync -a opencode --copy -y
 ปักหมุด version:
 
 ```bash
-npm install -D modern-web-unslop@1.0.10 skills
+npm install -D modern-web-unslop@1.0.11 skills
 ```
 
 ถ้าต้องการอ่านหรือคัดลอกไฟล์เอง ไฟล์ทั้งหมดอยู่ที่
@@ -859,17 +859,17 @@ npx skills install --frozen-lockfile
 
 ### ปักหมุดเวอร์ชัน
 
-repo มี tag `v1.0.10` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
+repo มี tag `v1.0.11` ขึ้นไป ใช้เมื่อต้องการผลลัพธ์ที่ทำซ้ำได้:
 ดูประวัติการเปลี่ยนแปลงได้ใน [CHANGELOG.md](CHANGELOG.md)
 
 ```bash
 # ติดตั้งด้วย npx
-npx skills add sutin1234/modern-web-unslop@v1.0.10 \
+npx skills add sutin1234/modern-web-unslop@v1.0.11 \
   --skill modern-web-unslop -a opencode -g -y
 
 # ติดตั้งด้วย Git
 git fetch --tags
-git checkout v1.0.10
+git checkout v1.0.11
 ```
 
 การ checkout tag จะทำให้อยู่สถานะ detached HEAD — กลับไปรับ update ด้วย
@@ -1034,9 +1034,13 @@ rm -rf ~/.claude/skills/modern-web-unslop
   ถ้าไม่ผ่านจะหยุดทันทีและไม่ publish
 - หลัง lint/test ผ่าน จะรัน `npm run publish:npm -- --allow-untagged`
   พร้อม token จาก secret
-- ต้องตั้ง secret ชื่อ `NPM_TOKEN` ที่ Settings → Secrets and variables → Actions
-  เป็น granular token ของแพ็กเกจ `modern-web-unslop` สิทธิ์ **Read and write**
-  และเปิด **Bypass 2FA** สำหรับ CI
+- ต้องมี secret ชื่อ `NPM_TOKEN` เป็น granular token ของแพ็กเกจ
+  `modern-web-unslop` สิทธิ์ **Read and write** และเปิด **Bypass 2FA** สำหรับ CI
+- workflow ประกาศ `environment: NPM_TOKEN` ไว้แล้ว จึงอ่าน secret จาก
+  **Environment** ชื่อ `NPM_TOKEN` ได้ (Settings → Environments → `NPM_TOKEN`
+  → Environment secrets) ถ้าเก็บเป็น repository secret ก็ใช้ได้เช่นกัน
+- ถ้า secret หายหรือ token หมดอายุ workflow จะหยุดที่ step `Require an npm token`
+  ก่อนแตะ registry
 - `--allow-untagged` ทำให้ publish ได้แม้ยังไม่ push tag; ถ้าต้องการผูกกับ
   release tag ให้รัน `npm run release` (สร้าง tag ให้) แล้ว push tag ไปด้วย
 

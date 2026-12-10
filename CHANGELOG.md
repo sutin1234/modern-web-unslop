@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.11] - 2026-12-10
+
+### Fixed
+
+- `.github/workflows/publish-npm.yml`: the publish job now declares
+  `environment: NPM_TOKEN`, so GitHub exposes the environment secret and
+  `Require an npm token` no longer fails on push to `main`.
+
+### Changed
+
+- `README.md`: documents the environment-based `NPM_TOKEN` setup and what
+  happens when the token is missing.
+- `README.md`: install pins point at `1.0.11`.
+
 ## [1.0.10] - 2026-12-10
 
 ### Added
@@ -190,6 +204,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README with installation paths for OpenCode, Claude Code, project scope,
   `npx skills add`, manual copy, and agents without skill support.
 
+[1.0.11]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.10...v1.0.11
 [1.0.10]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.9...v1.0.10
 [1.0.9]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.8...v1.0.9
 [1.0.8]: https://github.com/sutin1234/modern-web-unslop/compare/v1.0.7...v1.0.8
