@@ -55,24 +55,21 @@ jobs:
         if: steps.registry.outputs.publish == 'true'
         run: npm test
 
-      - name: Diagnose token sources
-        if: steps.registry.outputs.publish == 'true'
-        env:
-          FROM_SECRET: ${{ secrets.NPM_TOKEN }}
-          FROM_VAR: ${{ vars.NPM_TOKEN }}
-        run: |
-          echo "::notice::secrets.NPM_TOKEN length=${#FROM_SECRET}"
-          echo "::notice::vars.NPM_TOKEN length=${#FROM_VAR}"
-
       - name: Require an npm token
         if: steps.registry.outputs.publish == 'true'
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_TOKEN_VARIABLE: ${{ vars.NPM_TOKEN }}
         run: |
-          if [ -z "${NPM_TOKEN}" ]; then
-            echo "::error::NPM_TOKEN is missing. Add it to the NPM_TOKEN environment (Settings > Environments) or as a repository secret. The token needs publish rights and 2FA bypass."
+          if [ -n "${NPM_TOKEN}" ]; then
+            exit 0
+          fi
+          if [ -n "${NPM_TOKEN_VARIABLE}" ]; then
+            echo "::error::NPM_TOKEN is stored as a variable. Variables are not masked and are not meant for credentials. Delete it and re-add the value as a secret: Settings > Environments > NPM_TOKEN > Environment secrets, or Settings > Secrets and variables > Actions > Secrets."
             exit 1
           fi
+          echo "::error::NPM_TOKEN is missing. Add it as an environment secret (Settings > Environments > NPM_TOKEN > Environment secrets) or a repository secret. The token needs publish rights and 2FA bypass."
+          exit 1
 
       - name: Publish to npm
         if: steps.registry.outputs.publish == 'true'

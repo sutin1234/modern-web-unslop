@@ -1034,11 +1034,14 @@ rm -rf ~/.claude/skills/modern-web-unslop
   ถ้าไม่ผ่านจะหยุดทันทีและไม่ publish
 - หลัง lint/test ผ่าน จะรัน `npm run publish:npm -- --allow-untagged`
   พร้อม token จาก secret
-- ต้องมี secret ชื่อ `NPM_TOKEN` เป็น granular token ของแพ็กเกจ
+- ต้องมี **secret** ชื่อ `NPM_TOKEN` เป็น granular token ของแพ็กเกจ
   `modern-web-unslop` สิทธิ์ **Read and write** และเปิด **Bypass 2FA** สำหรับ CI
 - workflow ประกาศ `environment: NPM_TOKEN` ไว้แล้ว จึงอ่าน secret จาก
   **Environment** ชื่อ `NPM_TOKEN` ได้ (Settings → Environments → `NPM_TOKEN`
-  → Environment secrets) ถ้าเก็บเป็น repository secret ก็ใช้ได้เช่นกัน
+  → **Environment secrets**) ถ้าเก็บเป็น repository secret ก็ใช้ได้เช่นกัน
+- ต้องเก็บเป็น **Secret ไม่ใช่ Variable** — variable ถูกเก็บแบบไม่เข้ารหัส
+  และไม่ถูก mask ใน log จึงอาจทำให้ token รั่วได้ workflow จะหยุดพร้อม error
+  บอกถ้าพบว่าตั้งเป็น variable
 - ถ้า secret หายหรือ token หมดอายุ workflow จะหยุดที่ step `Require an npm token`
   ก่อนแตะ registry
 - `--allow-untagged` ทำให้ publish ได้แม้ยังไม่ push tag; ถ้าต้องการผูกกับ
