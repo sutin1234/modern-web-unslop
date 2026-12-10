@@ -98,6 +98,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   never published; the version was bumped to `1.0.8` to clear the staged
   version conflict.
 
+## [1.0.7] - 2026-12-09
+
+### Added
+
+- First npm packaging attempt: `package.json`, an npm install path in the
+  README, and the release, changelog, README, and publish scripts.
+
+### Changed
+
+- `README.md`: npm publication marked as pending 2FA approval.
+
+### Notes
+
+- The publish was staged by a 2FA challenge and never released, so `1.0.8`
+  superseded it while keeping the same packaging work.
+
 ## [1.0.6] - 2026-12-09
 
 ### Added
